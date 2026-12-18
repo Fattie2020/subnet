@@ -3,7 +3,7 @@ make_kit.py — the admin builds the public "Subnet kit" folder that bands downl
 
 In:  the scripts, the guides, the logos, the welcome texts in kit/, and the AI model from the
      Hugging Face cache (run classify.py once, so the model is on this computer).
-Out: kit/Subnet kit/ — everything a band needs, offline, with SHA256SUMS.txt.
+Out: ~/Desktop/Subnet/1 PUBLIC - share this on Soulseek/Subnet kit/ — everything a band needs, offline, with SHA256SUMS.txt.
 Why: a band should not need a website or a company to get the tool. The model is in the kit, so
      the band downloads it from a peer, and the fingerprints show that nobody changed a file.
 Never: no contact list, email, band.txt or data/out file goes into this folder.
@@ -17,7 +17,7 @@ import shutil
 import sys
 import zipfile
 
-KIT = "kit/Subnet kit"
+KIT = os.path.expanduser("~/Desktop/Subnet/1 PUBLIC - share this on Soulseek/Subnet kit")  # public, next to the private folder
 MODEL_CACHE = os.path.expanduser("~/.cache/huggingface/hub/models--mlx-community--gemma-4-e4b-it-4bit/snapshots")
 
 # Only the scripts a band runs. The study helpers, baseline.py (it uses a paid API) and the plugin stay out.

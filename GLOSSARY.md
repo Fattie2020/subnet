@@ -83,3 +83,4 @@ Technical words in this project, in plain English. Add a word when it first appe
 - **Host header**: the line in a web request that names the site the browser thinks it talks to.
 - **SHA-256 fingerprint (hash)**: a long code computed from a file. One changed byte gives a different code, so it shows if somebody changed the file.
 - **osascript**: the Mac's own program for small windows with buttons, text boxes and file pickers.
+- **Symbolic link (shortcut)**: a small file that points to another file or folder; opening it opens the real one.

@@ -995,3 +995,11 @@ text "too AI". People click buttons; they do not type answers into Terminal.
 **Choices:** osascript, not a Python window library: it comes with every Mac, so nothing new to install
 or explain. A quote in an old answer is removed, because it would break the Mac script.
 **Open:** the windows were checked to compile, not clicked through on a second Mac yet.
+
+## 2026-12-18 — A Desktop folder that says what is public and what is private
+**What:** `~/Desktop/Subnet/` has three folders: "1 PUBLIC - share this on Soulseek" (the kit, built
+there by make_kit.py), "2 PRIVATE - never share, never upload" (shortcuts to the raw mail, the results,
+the moderator files and band.txt), "3 CODE" (a shortcut to the project). A "READ ME FIRST.txt" explains it.
+**Why:** The private emails and the public kit lived side by side in one project folder. A wrong click in
+Nicotine+ could share real people's data. Now the folder names say it.
+**Choices:** Shortcuts (symbolic links), not moved files, so the scripts keep their paths.
