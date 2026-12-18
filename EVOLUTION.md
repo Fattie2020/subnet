@@ -974,3 +974,14 @@ Soulseek does not share empty folders. Tested: all fingerprints OK; the model lo
 as a person: what we promise, what they need, four steps, "we were all new once". baseline.py (paid API),
 the study helpers and the plugin stay out of the kit.
 **Open:** not yet tested on a band's own laptop; the admin's upload bandwidth for 5 GB per band.
+
+## 2026-12-18 — The kit without Terminal
+**What:** The kit no longer asks anyone to open Terminal. `run.command` comes inside `Start Subnet.zip`;
+one double-click on the zip gives a `run.command` that opens with a double-click. `run.command` now checks
+the fingerprints itself (about 15 seconds, once) and offers to install uv (type `y`). The welcome texts
+explain the "cannot be opened" message of macOS (Open Anyway) and speak to small bands *and* DIY labels.
+**Why:** The mailbox of our test case is a small DIY label, and its people are not technical. A step
+that needs Terminal frightens people and loses them. Every step must be given or nudged.
+**Choices:** A zip, because Soulseek loses the "can run" mark of a file and a zip keeps it (tested with
+`ditto`). The welcome page now warns: share only `contacts.csv`, never the whole `data/out` folder.
+**Open:** test a real download through Nicotine+ on a second Mac (Gatekeeper behaviour, the uv install).

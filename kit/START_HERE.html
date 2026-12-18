@@ -12,14 +12,14 @@
   h2 { font: 700 1.15em system-ui, sans-serif; margin: 2.2em 0 0.5em; border-bottom: 3px solid var(--gold); display: inline-block; }
   .letter { font-size: 1.08em; }
   ol.steps { list-style: none; padding: 0; counter-reset: step; }
-  ol.steps li { counter-increment: step; position: relative; padding: 0.9em 1em 0.9em 3.6em; margin: 0.9em 0;
+  ol.steps > li { counter-increment: step; position: relative; padding: 0.9em 1em 0.9em 3.6em; margin: 0.9em 0;
                 background: white; border: 2px solid var(--ink); border-radius: 14px 4px 14px 4px; }
-  ol.steps li::before { content: counter(step); position: absolute; left: 0.8em; top: 0.75em; width: 1.8em; height: 1.8em;
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0.8em; top: 0.75em; width: 1.8em; height: 1.8em;
                         border-radius: 50%; background: var(--salmon); color: white; text-align: center;
                         font: 700 1em/1.8em system-ui, sans-serif; }
-  ol.steps li:nth-child(2)::before { background: var(--gold); }
-  ol.steps li:nth-child(3)::before { background: var(--magenta); }
-  ol.steps li:nth-child(4)::before { background: var(--lavender); color: var(--ink); }
+  ol.steps > li:nth-child(2)::before { background: var(--gold); }
+  ol.steps > li:nth-child(3)::before { background: var(--magenta); }
+  ol.steps > li:nth-child(4)::before { background: var(--lavender); color: var(--ink); }
   code { background: #f1eee4; padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.88em; }
   .promise { background: var(--lavender); border-radius: 4px 18px 4px 18px; padding: 0.9em 1.2em; margin: 1.5em 0; }
   .promise ul { margin: 0.3em 0; padding-left: 1.2em; }
@@ -35,9 +35,9 @@
 
 <h1>Hello, and welcome.</h1>
 <p class="letter">
-You are holding a small tool made by and for bands. Over years of emails, you have met venues,
-festivals, labels and people who helped you play. Subnet turns those emails into a contact list
-that you check yourself, and that you can share with other bands. In return, you see theirs.
+You are holding a small tool made by and for small bands and DIY labels. Over years of emails, you have met
+venues, festivals, distros, labels and people who helped your music travel. Subnet turns those emails into a
+contact list that you check yourself, and that you can share with the others. In return, you see theirs.
 Nobody owns the list. It travels from one computer to another, like the music on Soulseek.
 </p>
 
@@ -45,6 +45,7 @@ Nobody owns the list. It travels from one computer to another, like the music on
 <strong>What we promise you</strong>
 <ul>
   <li>Your emails never leave your computer. The AI runs on your Mac, not on a server.</li>
+  <li>You never need to type commands. You click, you answer a few questions, you wait.</li>
   <li>You see every contact before you share anything. You decide.</li>
   <li>Friends and family stay private: one click marks them, and they are never shared.</li>
   <li>You can take your list out of the book at any time with <code>!remove</code>.</li>
@@ -53,45 +54,52 @@ Nobody owns the list. It travels from one computer to another, like the music on
 
 <h2>Before you start</h2>
 <ul>
-  <li>A Mac with an Apple chip (M1 or newer), with about 6 GB of free space.</li>
-  <li>An export of your band's mailbox, <strong>with the Sent folder</strong> (Gmail: Google Takeout, Proton: the export tool).
+  <li>A Mac with an Apple chip (M1 or newer), with about 6 GB of free space.
+      <span class="small">Not sure? Apple menu &rarr; About This Mac. "Chip: Apple M&hellip;" is good.</span></li>
+  <li>An export of your mailbox, <strong>with the Sent folder</strong>. Gmail: go to takeout.google.com, choose only "Mail".
+      Proton: the Proton Mail Export tool. Put the files somewhere easy, like your Desktop.
       Do not unpack the zip files; Subnet reads inside them.</li>
-  <li>The small program <code>uv</code>. If you do not have it, <code>run.command</code> tells you how to get it.</li>
-  <li>About 15 to 60 minutes. You can make tea; the computer does the work.</li>
+  <li>About 15 to 60 minutes. Plug in the charger. You can make tea; the computer does the work.</li>
 </ul>
 
 <h2>Four steps</h2>
 <ol class="steps">
-  <li><strong>Check that the kit is the real one.</strong> Open Terminal, type <code>cd </code> (with a space), drag this folder into the window and press Enter. Then type
-      <code>shasum -a 256 -c SHA256SUMS.txt</code>. Every line must say <code>OK</code>.
-      If one line says <code>FAILED</code>, delete the kit and download it again from the user <code>SUBNET</code>.</li>
-  <li><strong>Double-click <code>run.command</code>.</strong> It asks five short questions: your band's name,
-      your address, where the mail export is. Then it reads your mail and the AI sorts your contacts.
-      <span class="small">If the Mac does not open it, see "Starting run.command" in HAVING_ISSUES.md.</span></li>
-  <li><strong>Check your list.</strong> A page opens in your browser. Look at every contact, fix what the AI got wrong,
-      mark friends as private, and save. The file is <code>contacts.csv</code>.</li>
-  <li><strong>Join the book.</strong> In Nicotine+, share <code>contacts.csv</code> with the user <code>SUBNET</code>
-      and send it the message <code>!submit</code>. A moderator checks it, and then you can browse the
-      contacts of all the bands.</li>
+  <li><strong>Double-click <code>Start Subnet.zip</code>.</strong> A new file appears next to it:
+      <code>run.command</code>. That is your start button.</li>
+  <li><strong>Double-click <code>run.command</code>.</strong> A window with text opens. That is normal; you only read and answer.
+      <ul class="small">
+        <li>The first time, the Mac may say it "cannot be opened". Click <em>Done</em>, open
+            <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, click <em>Open Anyway</em>, then double-click again.</li>
+        <li>It checks that the kit is complete. If it is damaged, it tells you.</li>
+        <li>If a small helper called <code>uv</code> is missing, it asks to install it. Type <code>y</code> and press Enter.</li>
+        <li>Then five short questions: your name, your email address, where the mail export is
+            (you can drag the file into the window). Then it reads your mail and the AI sorts your contacts.</li>
+      </ul></li>
+  <li><strong>Check your list.</strong> A page opens in your browser by itself. Look at every contact, fix what the AI
+      got wrong, mark friends as private, and click Save. Your list is saved as <code>contacts.csv</code>.</li>
+  <li><strong>Join the book.</strong> In Nicotine+, share only the file <code>contacts.csv</code> with the user <code>SUBNET</code>
+      and send it the message <code>!submit</code>. <span class="small">Do not share the whole <code>data/out</code> folder: it holds your private files.</span> A moderator checks it, and then you can browse
+      everyone's contacts.</li>
 </ol>
 
 <h2>If something goes wrong</h2>
-<p>Nothing is lost: your work stays in <code>data/out/</code>. Read <code>HAVING_ISSUES.md</code>, fix the problem,
-and double-click <code>run.command</code> again. It continues where it stopped. You can also ask in the room
-<code>SUBNET</code>, or send the admin <code>!help</code>. We were all new once.</p>
+<p>Nothing is lost: your work stays in <code>data/out/</code>. The window says what happened. Open
+<code>HAVING_ISSUES.md</code> (it opens in TextEdit), find the message, and double-click <code>run.command</code> again.
+It continues where it stopped. Or just ask: write in the room <code>SUBNET</code>, or send the user
+<code>SUBNET</code> the message <code>!help</code>. Nobody minds. We were all new once.</p>
 
 <h2>What is in this folder</h2>
 <ul class="small">
-  <li><code>run.command</code>: starts everything.</li>
+  <li><code>Start Subnet.zip</code>: gives you <code>run.command</code>, which starts everything.</li>
   <li><code>scripts/</code>: the steps, in plain Python. You can read every line.</li>
   <li><code>model/</code>: the AI model (Gemma 4 E4B, by Google, Apache 2.0 licence; see <code>model/LICENSE.txt</code>).</li>
   <li><code>BAND_GUIDE.md</code>, <code>HAVING_ISSUES.md</code>: the long guide and the fixes.</li>
-  <li><code>SHA256SUMS.txt</code>: the fingerprints of all files, for step 1.</li>
+  <li><code>SHA256SUMS.txt</code>: the fingerprints of all files. <code>run.command</code> checks them for you.</li>
 </ul>
 
 <footer>
   <img src="assets/subnet.png" alt="">
-  <p class="small">Made with care, shared for free. Play loud, book kindly.</p>
+  <p class="small">Made with care, shared for free. Play loud, release often, book kindly.</p>
 </footer>
 </main>
 </body>

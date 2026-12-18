@@ -7,6 +7,20 @@ cd "$(dirname "$0")" || exit 1
 mkdir -p data/out  # Soulseek does not share empty folders, so the kit may not have it
 set -e
 
+# The kit checks itself: every file must match its fingerprint in SHA256SUMS.txt. Done once, then remembered.
+if [ -f SHA256SUMS.txt ] && [ ! -f data/out/kit_checked.txt ]; then
+    echo "Checking that the kit is complete and unchanged (about 20 seconds)..."
+    if shasum -a 256 -c --quiet SHA256SUMS.txt; then
+        date > data/out/kit_checked.txt
+        echo "The kit is complete. Good."
+    else
+        echo "Some files are damaged or changed (see above). Please delete this folder and download"
+        echo "the kit again, only from the user SUBNET. Nothing was sent anywhere."
+        read -r -p "Press Enter to close."
+        exit 1
+    fi
+fi
+
 # The name, drawn from left to right in light dots, made from the logo (assets/subnet.png). Only for the look.
 export LC_ALL=en_US.UTF-8
 banner=()
@@ -31,10 +45,17 @@ if [ "$(uname -m)" != "arm64" ]; then
     exit 1
 fi
 
+# uv runs the Python scripts. If it is missing, we offer to install it (a small free program, about 1 minute).
+export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv > /dev/null; then
-    echo "uv is not installed. Install it from https://docs.astral.sh/uv/ and double-click this file again."
-    read -r -p "Press Enter to close."
-    exit 1
+    echo "Subnet needs a small free helper program called uv (it runs the scripts)."
+    read -r -p "Install it now? Type y and press Enter: " answer
+    if [ "$answer" != "y" ]; then
+        echo "OK, nothing was installed. Double-click run.command again when you are ready."
+        read -r -p "Press Enter to close."
+        exit 0
+    fi
+    curl -LsSf https://astral.sh/uv/install.sh | sh
 fi
 
 uv run --no-project python scripts/settings.py

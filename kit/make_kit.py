@@ -15,6 +15,7 @@ import hashlib
 import os
 import shutil
 import sys
+import zipfile
 
 KIT = "kit/Subnet kit"
 MODEL_CACHE = os.path.expanduser("~/.cache/huggingface/hub/models--mlx-community--gemma-4-e4b-it-4bit/snapshots")
@@ -73,6 +74,17 @@ def write_fingerprints():
     return fingerprint(os.path.join(KIT, "SHA256SUMS.txt"))
 
 
+def write_start_zip():
+    # Soulseek loses the "can run" mark of a file, but a zip keeps it. One double-click on the zip gives a
+    # run.command that opens with a double-click, so nobody needs Terminal.
+    info = zipfile.ZipInfo("run.command")
+    info.external_attr = 0o100755 << 16  # a normal file that can run
+    with open("run.command", "rb") as file:
+        content = file.read()
+    with zipfile.ZipFile(os.path.join(KIT, "Start Subnet.zip"), "w") as archive:
+        archive.writestr(info, content)
+
+
 def main():
     model = find_model()
     if os.path.exists(KIT):
@@ -80,8 +92,7 @@ def main():
     copy_files(SCRIPTS, "scripts", os.path.join(KIT, "scripts"))
     copy_files(ASSETS, "assets", os.path.join(KIT, "assets"))
     copy_files(GUIDES, ".", KIT)
-    copy_files(["run.command"], ".", KIT)
-    os.chmod(os.path.join(KIT, "run.command"), 0o755)  # "can run"; the band may still need "bash run.command"
+    write_start_zip()
     copy_files(["START_HERE.html"], "kit", KIT)
     copy_files(sorted(os.listdir(model)), model, os.path.join(KIT, "model"))
     shutil.copy("kit/APACHE-2.0.txt", os.path.join(KIT, "model", "LICENSE.txt"))
