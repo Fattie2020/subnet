@@ -1,0 +1,24 @@
+# Notes for scripts/settings.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+9: Before this script, the band's name and addresses were written in the code.
+10: Now a second band answers five questions and changes no Python.
+18: The file name, the needed answers and the reader come from band.py, so all scripts agree.
+20: The five questions, in order. Each pair is (key in band.txt, the question).
+22: Dragging the folder into the terminal types its path: no need to know what a path is.
+24: Every address, also old and private ones: filter.py drops all of them as "band member".
+27: Function: clean a dragged path.
+28: The Mac terminal puts quotes, a backslash before spaces, or a space at the end.
+29: Remove the spaces and quotes around the path.
+30: "My\ Mail" becomes "My Mail".
+33: Function: what is wrong with one answer, in words for the band. Empty text = good.
+37: A simple test only: one @ and no space catches most typing errors.
+39: The mail path is checked at once, so a typing error is found now, not one hour later.
+44: Function: ask the five questions and return the answers.
+48: Ask again until the answer is good, and say each time what is wrong.
+51: The band's address in small letters, so the comparison in other scripts ignores capitals.
+57: The main steps.
+58: If band.txt exists, show it and ask if it is still right; a second run then needs one key press.
+62: An old band.txt can miss an answer, or the mail export moved: then ask again instead of asking y/n.
+71: Write one "key = value" line for each answer.
+79: Ctrl+C or a closed window: one clear line instead of a long Python error.

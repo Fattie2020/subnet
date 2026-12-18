@@ -1,0 +1,45 @@
+# Notes for plugin/check.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+8: The machine checks the form; the moderator checks the content. Two different jobs.
+10: Standard library only: Nicotine+ for Mac and Windows has its own closed Python.
+14: csv: read the uploaded list.
+15: os: file size, folders, path parts.
+16: shutil: copy the file to pending/.
+17: sys: read the file name and band name typed after the script name.
+19: Accepted lists wait here until a moderator approves them.
+20: The exact columns that export.py writes, in the same order.
+21: Only work categories. friend, spam and unknown must never arrive here.
+22: 1 MB: far more than any band's list, but stops a wrong or harmful file.
+24: Show the band at most 10 problems, so the answer stays short.
+27: Function: check one row.
+30: A short line in the file gives None for the missing columns (DictReader); a long line gives a None key.
+31: Say which row has the wrong number of columns. The other checks would fail on None.
+32: A simple email test: one "@", no space, a "." in the domain. Not perfect, but clear.
+34: A category that must stay private, or a wrong word.
+40: Check the size first, before reading the file.
+40: Function: check the whole file. An empty answer = no problems.
+42: try/except: a file that is not text gives an error; we turn it into a clear message.
+45: "utf-8-sig": Excel puts a hidden mark (BOM) at the start of a UTF-8 file. Without this, the first column name is wrong.
+48: Excel in Belgium and France writes ";" between columns. We name the cause, so the band knows what to fix.
+50: The first line must be exactly these column names, in this order.
+53: An empty list or a very long list is refused; the answer says how many contacts it has.
+54: The file is not UTF-8 text: often a spreadsheet saved it. The band hears the likely cause.
+56: An empty list or a very long list is refused; the answer says how many contacts it has.
+57: Row numbers start at 2, because row 1 of the file is the column names.
+58: Add the problems of this row.
+61: The same address twice: refused (small letters, so Info@ = info@).
+61: is not None: a short row has no email; skip the twice-check for it.
+63: str(): turns a missing email (None) into text, so .lower() does not fail.
+64: Return at most MAX_PROBLEMS problems.
+67: Function: the number of contacts, for the messages to the band and the moderators.
+72: Function: check the file and, if it is good, put it in pending/. The plugin calls this.
+74: Check first; with problems, stop and return them.
+77: The band's Soulseek name becomes a file name: remove "/" and "\" so it cannot point to another folder.
+78: Make the pending folder if it does not exist.
+80: Copy the list; a new upload from the same band replaces its old one.
+81: An empty list of problems = accepted.
+84: The main function, for a test in the terminal.
+85: The file and the band name are typed after the script name.
+86: Problems: print them. The plugin sends them to the band in a private message.
+94: Run main() only when the file is started directly, not when the plugin imports it.

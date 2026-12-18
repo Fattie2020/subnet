@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!--
+review_page.html — the review table. review_server.py sends it to the browser.
+Plain HTML and JavaScript. It works like a spreadsheet of all contacts:
+- every cell can be changed; a blank cell (the AI did not know) is yellow,
+- tick boxes per column show only the rows where that column is blank,
+- tick several rows and fill one column for all of them at once,
+- click a column title to sort; sort by "group" to put colleagues next to each other.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subnet — check your contacts</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5em; color: #222; }
+  .bar { position: sticky; top: 0; background: white; padding: 0.6em 0; border-bottom: 2px solid #222; z-index: 1; }
+  .bar div { margin: 0.4em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th { text-align: left; cursor: pointer; padding: 4px; background: #eee; position: sticky; top: 9.5em; }
+  td { padding: 2px 4px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  td input { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid transparent; padding: 2px; }
+  td input:focus { border-color: #888; }
+  td input.blank { background: #fff3b0; }
+  td.small { color: #777; font-size: 0.85em; max-width: 26em; }
+  tr.selected { background: #e6f0ff; }
+  button, select, .bar input { font: inherit; padding: 3px 8px; }
+  #report { white-space: pre-wrap; background: #f4f4f4; padding: 0.6em; }
+</style>
+</head>
+<body>
+<h1>Check your contacts</h1>
+<p>The AI read your emails and filled this table. Yellow cells are blank: the AI did not know.
+Change any cell that is wrong. Contacts whose category is friend, spam or blank are not shared.</p>
+
+<div class="bar">
+  <div>Show only rows where this is blank: <span id="blankBoxes"></span>
+    &nbsp; Search: <input id="search" placeholder="name, place, email…"> <span id="count"></span></div>
+  <div>Fill the ticked rows: <select id="fillColumn"></select> <input id="fillValue" list="categories">
+    <button id="fill">Fill</button>
+    <button id="selectVisible">Tick all shown</button> <button id="selectNone">Untick all</button></div>
+  <div><button id="save">Save</button> <button id="export">Save and make my list</button> <span id="status"></span></div>
+</div>
+
+<datalist id="categories"></datalist>
+<table id="table"></table>
+
+<h2>Your list</h2>
+<p>After "Save and make my list", this shows what will leave your computer. Read it before you share it.</p>
+<div id="report"></div>
+
+<script>
+const EDITABLE = ["name", "job_title", "company", "category", "city"];
+const SHOWN = ["name", "job_title", "company", "category", "city", "email", "group", "last_date", "subjects"];
+const CATEGORIES = ["musician", "venue", "festival", "label", "agent", "promoter", "studio", "press", "service",
+               "friend", "spam"];
+// What the band sees as column titles, with a short help line. The files keep the short names.
+const TITLES = {
+  name: ["Name", "the person"],
+  job_title: ["Job title", "booker, sound engineer…"],
+  company: ["Company", "the venue, festival, label…"],
+  category: ["Category", "choose from the list"],
+  city: ["City", "where the place is"],
+  email: ["Email", ""],
+  group: ["Same place as", "colleagues share this; sort by it"],
+  last_date: ["Last email", ""],
+  subjects: ["Email subjects", "to help you remember"],
+};
+let rows = [];
+let sortColumn = "group";
+const selected = new Set();  // the email addresses of the ticked rows
+
+function blank(value) {
+  return value.trim() === "" || value === "unknown";
+}
+
+function addOption(parent, value, text) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = text;
+  parent.appendChild(option);
+}
+
+function setup() {
+  // The tick boxes for blank columns, the fill menu and the list of categories.
+  for (const column of EDITABLE) {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.id = "blank_" + column;
+    box.onchange = draw;
+    label.append(box, " " + TITLES[column][0] + "  ");
+    document.getElementById("blankBoxes").appendChild(label);
+    addOption(document.getElementById("fillColumn"), column, TITLES[column][0]);
+  }
+  for (const category of CATEGORIES) addOption(document.getElementById("categories"), category, category);
+}
+
+function visibleRows() {
+  // A row is shown when every ticked column is blank in it, and it matches the search.
+  const search = document.getElementById("search").value.toLowerCase();
+  const result = [];
+  for (const row of rows) {
+    let show = true;
+    for (const column of EDITABLE) {
+      if (document.getElementById("blank_" + column).checked && !blank(row[column])) show = false;
+    }
+    if (search !== "" && !Object.values(row).join(" ").toLowerCase().includes(search)) show = false;
+    if (show) result.push(row);
+  }
+  result.sort((a, b) => a[sortColumn].localeCompare(b[sortColumn]));
+  return result;
+}
+
+function editCell(tr, row, column) {
+  // Category is a fixed list, so it is a drop-down menu; the other columns are free text.
+  const input = document.createElement(column === "category" ? "select" : "input");
+  if (column === "category") {
+    addOption(input, "", "");
+    for (const category of CATEGORIES) addOption(input, category, category);
+  }
+  input.value = blank(row[column]) ? "" : row[column];  // show "unknown" as an empty yellow cell
+  input.className = blank(row[column]) ? "blank" : "";
+  input.oninput = input.onchange = () => {
+    row[column] = input.value;  // only a real change writes back, so untouched cells stay the AI's
+    input.className = blank(input.value) ? "blank" : "";
+  };
+  tr.insertCell().appendChild(input);
+}
+
+function draw() {
+  const table = document.getElementById("table");
+  table.innerHTML = "";
+  const head = table.insertRow();
+  head.appendChild(document.createElement("th"));
+  for (const column of SHOWN) {
+    const th = document.createElement("th");
+    th.textContent = TITLES[column][0] + (column === sortColumn ? " ▲" : "");
+    const help = document.createElement("div");
+    help.textContent = TITLES[column][1];
+    help.style.fontWeight = "normal";
+    help.style.fontSize = "0.8em";
+    help.style.color = "#666";
+    th.appendChild(help);
+    th.onclick = () => { sortColumn = column; draw(); };
+    head.appendChild(th);
+  }
+  const shown = visibleRows();
+  for (const row of shown) {
+    const tr = table.insertRow();
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = selected.has(row.email);
+    tr.className = box.checked ? "selected" : "";
+    box.onchange = () => {
+      if (box.checked) selected.add(row.email); else selected.delete(row.email);
+      tr.className = box.checked ? "selected" : "";
+    };
+    tr.insertCell().appendChild(box);
+    for (const column of SHOWN) {
+      if (EDITABLE.includes(column)) {
+        editCell(tr, row, column);
+      } else {
+        const td = tr.insertCell();
+        td.textContent = row[column];  // textContent, never innerHTML: email text can not become page code
+        if (column === "subjects") td.className = "small";
+      }
+    }
+  }
+  document.getElementById("count").textContent = shown.length + " of " + rows.length + " rows shown, "
+    + selected.size + " ticked";
+}
+
+function fill() {
+  const column = document.getElementById("fillColumn").value;
+  const value = document.getElementById("fillValue").value.trim();
+  for (const row of rows) {
+    if (selected.has(row.email)) row[column] = value;
+  }
+  draw();
+}
+
+// The page talks to review_server.py. If its Terminal window was closed, nothing can be saved.
+const CLOSED = "The review program is not running, so nothing was saved. Double-click run.command again (your work so far is kept).";
+
+async function send(path) {
+  const status = document.getElementById("status");
+  status.textContent = "Working…";
+  let answer;
+  try {
+    answer = await fetch(path, { method: "POST", body: JSON.stringify(rows) });
+  } catch (error) {
+    status.textContent = CLOSED;
+    return null;
+  }
+  if (!answer.ok) { status.textContent = "Error " + answer.status + ". Nothing was saved."; return null; }
+  const result = await answer.json();
+  status.textContent = (result.report || "Saved.") + " " + new Date().toLocaleTimeString();
+  return result;
+}
+
+function drawList(result) {
+  // The shared list: the report from export.py, then a table of the contacts that leave the computer.
+  const report = document.getElementById("report");
+  report.textContent = result.report;
+  report.style.whiteSpace = "pre-wrap";
+  const table = document.createElement("table");
+  if (result.contacts.length > 0) {
+    const columns = Object.keys(result.contacts[0]);
+    const head = table.insertRow();
+    for (const column of columns) head.insertCell().textContent = column;
+    for (const contact of result.contacts) {
+      const tr = table.insertRow();
+      for (const column of columns) tr.insertCell().textContent = contact[column];
+    }
+  }
+  report.appendChild(table);
+}
+
+setup();
+document.getElementById("search").oninput = draw;
+document.getElementById("fill").onclick = fill;
+document.getElementById("selectVisible").onclick = () => { for (const row of visibleRows()) selected.add(row.email); draw(); };
+document.getElementById("selectNone").onclick = () => { selected.clear(); draw(); };
+document.getElementById("save").onclick = () => send("/save");
+document.getElementById("export").onclick = async () => { const result = await send("/export"); if (result) drawList(result); };
+fetch("/data").then(answer => answer.json()).then(result => { rows = result; draw(); })
+  .catch(() => { document.getElementById("status").textContent = CLOSED; });
+</script>
+</body>
+</html>

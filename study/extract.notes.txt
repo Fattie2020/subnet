@@ -1,0 +1,60 @@
+# Notes for scripts/extract.py
+# Format: line number, colon, note. The note prints next to that line of code.
+1: Three quotes start a "docstring": a text block that explains the file. Python ignores it when it runs.
+2: The job of the script, in one sentence.
+4: Where the data comes from: the path is in band.txt, so the code has no private path.
+7: Where the result goes. CSV = a table that opens in Excel.
+9: Why this step needs no AI: the addresses are already in a structured format.
+13: "import" loads a tool from Python's standard library. csv = read and write tables.
+14: sys.exit: stop with a clear message.
+16: The band's settings (band.py) and the email reader for both formats (messages.py).
+17: read_all (in messages.py) reads every email of the export, in either format, and gives four facts per email.
+19: CONSTANTS: settings in CAPITALS at the top, so they are easy to find and change.
+21: The band's own address, from band.txt. We do not count the band as a contact.
+22: A group email goes to 5 or more people. The number is a choice we made; we can change it.
+25: The only function here: add or update one person. "=False" means: if not given, it is False.
+26: Clean the address: remove spaces, make it lower case, so A@B.com and a@b.com are the same.
+27: Skip empty addresses and the band itself...
+28: ..."return" with nothing stops the function here.
+29: If we have not seen this address before...
+30: ...make a new entry. A dictionary: field names with values. Domain = the part after @.
+31: The counters start at 0: emails from them, to them, and on which they were copied (cc).
+32: Everyone starts as "cc", "no", "no". The next lines change this when we know more.
+34: Get this person's entry (new or old).
+35: If we have a name and the entry has none yet...
+36: ...save the name.
+37: Add 1 to the right counter: "emails_to_them", "emails_from_them" or "emails_cc".
+38: If this person wrote to or got an email from the band (not only copied)...
+39: ...they are a "direct" contact.
+40: If they were on a group email, mark it. Many are other bands on the same festival or label.
+42: If this email was a newsletter...
+43: ...mark the sender. Not noise: many venues send their programme as a newsletter.
+44: If the email has a date...
+45: ...write it as text, e.g. "2024-03-15". This format sorts in the right order.
+46: If it is earlier than the first date we know, it is the new first date.
+48: If it is later than the last date we know, it is the new last date.
+53: The main function: the plan of the whole script.
+54: An empty dictionary for all contacts. Key = email address.
+55: Read all emails first, then go through them one by one.
+56: Each email gives four values; the loop unpacks them into four names.
+57: THE KEY DECISION of the script. Who is the contact in this email?
+58: New: other people on an email to the band (To or CC) are kept, but marked as "cc".
+59: sender[1] = the address part. If the band sent the email...
+60: ...every recipient is a contact. The band wrote to them.
+61: ...add each one, counted as "emails_to_them".
+62: If someone else sent it...
+63: ...the sender is a direct contact. False = not a group email; newsletter = from the headers.
+64: True if the email went to 5 or more people (see GROUP_SIZE at the top).
+65: Every other person on that email...
+66: ...is added with the counter "emails_cc".
+68: No contacts: almost always the wrong file or folder. Without this check, Python fails at rows[0].
+70: Count the emails that the band sent itself.
+74: No sent email: a wrong address in settings, or the export has no Sent folder. A warning, not a stop.
+77: Sort the contacts: the most emails first. "lambda" = a tiny function for the sort order.
+78: Open the output file for writing ("w"). "with" closes the file when the block ends.
+78: encoding="utf-8": write names with accents (Zoë, Müller) the same way on every computer.
+79: A tool that writes dictionaries as rows. The column names come from the first row.
+80: Write the first line with the column names.
+81: Write all the rows.
+82: Print a short report in the terminal. f"..." puts values into the text.
+85: Run the main function. Without this line, nothing happens.

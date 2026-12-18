@@ -1,0 +1,20 @@
+# Notes for plugin/members.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+7: The room is the member list: no second list to keep by hand.
+12: Function: all names in the room.
+14: core = Nicotine+ itself; it gives the plugin what the server told it about the room.
+16: The room is not known yet: an empty set (a set = a list without doubles).
+17: "|" joins two sets.
+23: Function: is this user a moderator?
+28: Moderators = the owner and the operators of the room.
+31: Function: make the trusted buddies equal to the room members.
+34: Safety: just after login the room list is empty; then we change nothing.
+38: Every member becomes a buddy...
+40: ...and a trusted buddy (only they may upload and see the book).
+42: Everyone trusted who is not in the room loses trust. list(...) makes a copy, because we change the buddies while we loop. trusted who is not in the room loses trust.
+46: Return who lost trust, so the plugin can tell the admin.
+49: Function: the moderators, to tell them that a new list waits.
+54: The operators, and the owner if it is not an operator too.
+60: Function: does Nicotine+ know the room yet?
+61: Just after login the answer is no; the plugin then says "wait one minute".

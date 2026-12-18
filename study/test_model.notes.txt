@@ -1,0 +1,15 @@
+# Notes for scripts/test_model.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+8: Why Gemma: small enough for most laptops and to share over Soulseek; almost as good as the 27B.
+14: csv: read the sample file.
+15: sys.argv: the words typed after the script name.
+17: Reuse the same steps as the real run, so the test measures only the model.
+19: The 30 random contacts from sample.py, checked by a person: our test set.
+21: No model name typed: say how to give one.
+23: sys.argv[1] = the first word after the script name: the model.
+25: A second word: another sample file, for example the hard contacts.
+31: Collect the email addresses of the sample.
+34: Keep only the contacts that are in the sample.
+39: Ask the model about these contacts only.
+40: The file name contains the model name, so tests do not overwrite each other.

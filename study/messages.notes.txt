@@ -1,0 +1,88 @@
+# Notes for scripts/messages.py — one note per line number.
+
+1: The opening block: what the file does and why.
+3: read_all came from extract.py (2026-12-17), so extract.py has one job: count people. Reading mail formats is this file's job.
+5: Proton Mail exports a folder. Each email has a .metadata.json file (sender and recipients already listed), an .eml file, or both.
+6: Gmail, Apple Mail and Thunderbird export one .mbox file with all emails in it.
+7: A big export comes in many parts (.zip or .tgz). We read inside them, so the user does not unpack hundreds of GB.
+10: Why: after this file, the other scripts do not care which mail program the band uses.
+12: Only the standard library: no library to install and no extra code to defend.
+15: json: reads the .metadata.json files of Proton.
+16: mailbox: reads .mbox files.
+17: os: work with folders and file names.
+18: Tools for dates and time zones.
+18: tarfile: reads .tgz archives (Google Takeout can give these).
+19: policy: chooses the modern rules for reading emails.
+19: zipfile: reads .zip archives. Both are in the standard library.
+20: BytesParser reads a whole email (bodies.py needs the text). BytesHeaderParser reads only the headers: faster for extract.py.
+21: getaddresses splits "Name <a@b.com>" into name and address. parsedate reads a date text.
+25: A standard (RFC 2369) = rules that mail programs follow. We use it instead of our own word list.
+26: The header lines that mark a newsletter or mailing list. Written in lower case, to compare.
+29: Function: read one email. Both formats use it, so both give the same kind of message.
+31: policy.default gives headers as plain text, with accents decoded (=?utf-8?...).
+34: Function: split an .mbox stream into emails. We need our own, because mailbox.mbox must jump back in the file, and a stream inside a zip cannot.
+37: The lines of the email we are reading now.
+38: Read one line at a time; the file is never fully in memory.
+39: "From " at the start of a line = the start of a new email (the mbox rule).
+40: If we have lines, the previous email is complete...
+41: ..."yield" gives it out now and continues later. So we keep one email in memory, not 100,000.
+42: Start a new, empty email.
+43: Any other line belongs to the current email.
+45: The file ends: give out the last email too.
+49: Function: every email inside all archives of a folder.
+51: sorted(): read takeout-001, -002, ... in the same order every run.
+53: A .zip file: open it, but do not unpack it.
+55: Look at each file inside the zip.
+56: Mac zips add hidden "._" files. They are not emails, so we skip them.
+58: An .mbox inside: read it as a stream, email by email. "yield from" passes on each email.
+60: An .eml inside: one email; read it whole (it is small).
+62: A .tgz file: the same, with tarfile.
+63: "r|gz" reads front to back as a stream. It does not need to jump in the file, so it is fast on big files.
+73: Function: does this folder hold archives? Then read_messages reads inside them.
+81: Function: the emails of a folder or of an .mbox file.
+84: A file means .mbox; a folder means .eml files.
+85: mailbox.mbox reads one email at a time, so a large export does not fill the memory. create=False: never make an empty file.
+86: A folder with archives: read inside them, one email at a time.
+89: sorted(): the same order on every run, so the results are the same on every run.
+90: Only .eml files; other files in the folder are skipped.
+91: "rb": read as bytes. The parser finds the text encoding itself.
+96: "def" makes a function: a named block of code we can use again. This one finds all email IDs.
+97: A "#" starts a comment: a note for humans. Python ignores it.
+98: A set is a list where each item can be in it only once. So each ID counts one time.
+99: A "for" loop: do the indented lines once for every file name in the folder.
+100: If the name ends with ".metadata.json"...
+101: ...cut that ending off, and keep the ID.
+102: "elif" = else if. Same for .eml files.
+104: "return" gives the result back to the code that asked for it.
+107: Helper function: is this email a newsletter? True or False.
+109: Make all text lower case, so "List-Unsubscribe" and "list-unsubscribe" both match.
+110: Look at each marker...
+111: ...if it is in the headers...
+112: ...yes, it is a newsletter. Stop here.
+113: No marker found: not a newsletter.
+116: Function 2: read one metadata file.
+118: Open the file, read the JSON, and take the part called "Payload".
+119: A tuple: two values together (name, address). Square brackets look up a field by name.
+120: Start with an empty list...
+121: ...go through every person in To and CC (+ joins two lists)...
+122: ...and add their name and address to the list.
+123: The time is stored as seconds since 1970. This turns it into a real date.
+124: Give back four things: sender, recipients, date, and newsletter yes/no.
+127: Function 3: the same job, for emails with no metadata file.
+129: Read only the top part (the headers) of the email, not the text. This is faster.
+132: Function: the same four things from the headers. Used for .eml files and for every email of an .mbox file.
+134: The From header. "or ''" means: if it is missing, use empty text. [0] = the first address.
+135: To and Cc headers, split into (name, address) pairs.
+136: Read the date if there is one. If not, the date is None (Python's word for "nothing").
+136: Start with "no date". We change it only if the Date line can be read.
+137: try / except: try the next line; if it fails with one of the named errors, do not stop the program.
+138: Read the Date line. str() turns a missing line (None) into the text "None", which fails in the next step.
+139: TypeError or ValueError: the Date line is missing or is not a date. A real mailbox has such emails.
+140: pass = do nothing. The email still counts, only without a date.
+141: The same four things as read_metadata, so the rest of the code does not care which file we read.
+144: Function: read every email of the export, in either format.
+147: An .mbox file: read the headers of each email in it.
+151: A Proton folder: every email ID, sorted. Before, the order was random, so a name could change between runs.
+152: Build the path of the metadata file for this ID.
+153: If that file exists, read it (function 2)...
+155: ...if not ("else"), read the .eml file (function 3).

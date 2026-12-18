@@ -1,0 +1,80 @@
+# Glossary
+
+Technical words in this project, in plain English. Add a word when it first appears.
+
+- **CSV** (comma-separated values): a table saved as text. One line per row, commas between columns. Opens in Excel.
+- **JSON**: a text format for structured data, with names and values, e.g. `{"from": "a@b.com"}`. Our emails are in JSON.
+- **Git**: a tool that saves every version of the code, so you can see what changed, when and why.
+- **Repository (repo)**: a project folder that git tracks.
+- **Commit**: one saved step in git, with a short message.
+- **.gitignore**: a list of files that git must not save. We use it to keep private data out.
+- **Script**: a small program that does one job, run from the terminal.
+- **Python**: the programming language of our scripts.
+- **uv**: a tool that runs Python and installs the libraries a script needs.
+- **Terminal**: the text window where you type commands.
+- **LLM** (large language model): an AI model that reads and writes text, e.g. Claude. We may use one to read emails.
+- **Geocoding**: turning a place name ("Brussels") into map coordinates (latitude, longitude).
+- **GDPR**: the EU law on personal data. Names, emails and phone numbers are personal data.
+- **Personal data**: any information about a person who can be identified.
+- **Metadata**: data about data. For an email: who sent it, to whom, and when, but not the text.
+- **Header**: the top part of an email with From, To, Cc, Date and Subject.
+- **Standard library**: the tools that come with Python. No installation is needed.
+- **Domain**: the part of an email address after the @. It often names the company.
+- **Syntax highlighting**: giving parts of code different colors (Python words, text, comments) so it is easier to read.
+- **Library**: code that someone else wrote, which we load and use (e.g. Pygments for colors).
+- **Filter**: a step that keeps some rows and removes others, with fixed rules.
+- **Noise**: rows that are not real contacts, for example shops, banks and automatic senders.
+- **Automatic sender**: an address that a machine uses (noreply, notifications). No person reads replies.
+- **RFC**: a public standard document for how internet systems work (e.g. RFC 2369 for mailing-list headers).
+- **Local model**: an AI model that runs on our own computer. No data goes to a company.
+- **Open model**: an AI model whose files anyone can download and run (e.g. Qwen, Gemma).
+- **Ground truth**: the true answers, given by a person, that we use to check the AI.
+- **Seed**: a start number for "random" choices. The same seed gives the same choices each time.
+- **Thinking (AI)**: the model writes its reasoning before the answer. Slower; here it also invented facts.
+- **Outlines**: a library that forces an AI model's answer into a fixed form, so the answer is always valid.
+- **Structured output**: an AI answer in a fixed form (fields and allowed words), not free text.
+- **Quoted reply**: the older emails copied below a new reply. Someone else wrote them.
+- **System message**: the part of an AI conversation for the rules. The user message holds the data.
+- **Quantisation (4-bit)**: storing a model's numbers with less precision, so it needs less memory.
+- **Tuning set / test set**: examples used to improve the question, and other examples used only once to measure it.
+- **Soulseek**: a peer-to-peer network for sharing files and chat, used by many underground musicians.
+- **Nicotine+**: an open-source Soulseek app in Python, with plugins and a mode without windows.
+- **Headless**: a program that runs without windows, for example on a server.
+- **Plugin**: a small piece of code that adds a function to an app.
+- **Baseline**: a reference answer to compare with. Here: a large remote model (Sonnet) asked the same question.
+- **MoE (mixture of experts)**: a model with many parts ("experts"); for each word it uses only a few. "35B-A3B" = 35 billion parameters, 3 billion active.
+- **Private room**: a Soulseek chat room with an owner, operators and members. Only members can enter.
+- **Operator**: a room member who may add and remove members. Our moderators.
+- **Buddy / trusted buddy**: a user on your friends list in Nicotine+. You can let only them see a folder or send you files.
+- **Browse**: open another user's shared folders, like a file explorer.
+- **Share rescan**: Nicotine+ reads the shared folders again, so new files can be found.
+- **Ticker**: a short line that a member of a Soulseek room sets; all room members see it.
+- **Category**: the kind of contact for the band (venue, label, press…), one word from a fixed list. It decides the folder in the book and whether the contact is shared.
+- **Company**: the venue, festival, label, agency or magazine where a contact works.
+- **Job title**: what a person does at the company (booker, sound engineer), in a few free words.
+- **Group**: the work domain, or the company name for free mail. People in one group are colleagues.
+- **.mbox**: one file that holds many emails. Gmail, Apple Mail and Thunderbird export this format.
+- **Local server**: a small web server that runs only on your own computer (127.0.0.1). The browser talks to it; the internet cannot.
+- **Port**: a number that says which program on a computer gets a connection. Our review page uses 8765.
+- **Origin check**: the server accepts a save only from its own page, so another web site cannot write your files.
+- **.command file**: a Mac file with terminal commands. A double-click runs them.
+- **Timer** — code that runs a function later (here: `events.schedule` in Nicotine+), e.g. to warn after 2 minutes of silence.
+- **BOM** — a hidden mark that Excel puts at the start of a UTF-8 file; "utf-8-sig" reads past it.
+- **trap** — a bash line that runs when a command fails; we use it to keep the window open and show advice.
+- **Admin**: the Subnet program on Soulseek. It receives the lists, checks them and keeps the book. Not a person.
+- **Moderator**: a person who checks a new list and approves or rejects it.
+- **Legitimate interest**: a GDPR reason to use personal data without asking first, if your need weighs more than the person's privacy and you protect them.
+- **Controller**: in GDPR, the person who decides what is done with the data, and is responsible for it.
+- **Article 14 notice**: a message that tells a person their data was collected from someone else, by whom, and how to object.
+- **Platform capitalism**: a business model where a company owns the place where others meet and work, and keeps the value they make (Srnicek).
+- **Commons**: something a group shares and manages together, that no one owns as a product.
+- **Enclosure**: when something shared becomes private property. The word comes from the fencing of common land in England.
+- **Gift economy**: exchange through gifts, which make obligations and status instead of payment (Mauss).
+- **Ostrom**: Elinor Ostrom, who showed that users can govern a commons themselves, with rules they make together.
+- **Listening port**: the numbered door on which an app waits for other computers to connect to it.
+- **UPnP**: a way for an app to ask the router to open a port by itself.
+- **CGNAT**: when an internet provider shares one public address between many homes; then no port can be opened.
+- **Charset**: the name of the code that turns bytes into letters (UTF-8, Latin-1). An email names its charset.
+- **try / except**: Python tries a block; if a named error happens, it runs the except block and does not stop.
+- **End-to-end test**: run every step in order, from the first input to the last output, as a user would.
+- **Edge case**: an input at the border of what we expect (empty, very long, broken), where code often fails.

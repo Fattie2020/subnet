@@ -1,0 +1,16 @@
+# Notes for scripts/prompt.py — one note per line number.
+
+1: The opening block: what this file holds and why it is separate.
+9: The band's name comes from band.txt (settings.py), so every band gets its own name in the instruction.
+13: The categories, each with one plain meaning and "Clues": words in the emails that point to it.
+13: Clues added 2026-12-17: they cut Gemma's differences from the 27B answers from 125 to 99.
+20: The line that separates an agent from a venue: who the booker works for.
+21: promoter: added 2026-12-17. Many concerts are organised by people who do not own the place.
+23: studio: added 2026-12-17. Mastering and recording were "service" before; for a band they are music work.
+28: A venue's own production office is the venue, not a service.
+30: "unknown" is allowed on purpose: a model that may not say "I don't know" will guess.
+33: The instruction for the model. f"..." puts the band name and the CATEGORIES list inside it.
+36: The city rule: only a city that the emails name, "unknown" instead of a guess.
+38: Added after the test: cities from train tickets were wrong. It did not fix the Marseille error.
+39: Ask for the company only as written in the emails, else "unknown": no guessing.
+41: The job title comes from the email signature, in a few words.

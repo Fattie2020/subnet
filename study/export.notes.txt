@@ -1,0 +1,24 @@
+# Notes for scripts/export.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+7: A second file shows what stays private, so nothing disappears without a trace.
+9: The last step on the band's computer. Only work contacts leave it.
+10: Data minimisation (GDPR): share only what the network needs.
+11: The person is the final judge, not the model.
+16: csv: read and write tables.
+17: datetime: today's date for date_added.
+18: os: check if the corrections file exists.
+25: These categories never leave the band's computer. A blank category means "nobody judged it", so it stays too.
+26: The columns of the shared file, in this order. The admin (check.py) checks them.
+29: Function: read a CSV file into a list of rows.
+34: Function: the band's corrections, by email address.
+37: The band may not have used the review page yet.
+43: Function: write a list of rows to a CSV file.
+53: isoformat(): the date as 2026-12-17, which sorts correctly as text.
+58: The band's correction replaces the model's whole row.
+59: Small letters and no spaces, so "Venue " and "venue" are the same.
+60: Not shared: write down why and go to the next contact.
+63: The shared row: only the columns the network needs.
+69: The report: how many are shared and how many are kept back.
+70: Nothing to share: the band must check the categories, else it sends an empty list.
+65: added_by stays empty: the band name never goes into the shared list. The admin shows an ID code in the book.

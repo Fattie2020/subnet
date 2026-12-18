@@ -1,0 +1,62 @@
+# Notes for scripts/bodies.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+8: Why we cut quoted text: in a reply, the old emails below are written by other people.
+11: Why we need this step: the AI must read words, and most emails are only HTML.
+13: Why short: the first lines of an email say the most, and short input is fast.
+17: csv: read the table of kept contacts.
+18: html: turn codes like &amp; back into normal characters.
+19: json: save nested data (a list inside a dictionary) as a text file.
+20: re: "regular expressions", a small language to find patterns in text.
+21: ...and a tool that splits "Name <address>" into its two parts.
+23: The band's settings (band.py).
+24: The email reader for both formats (messages.py): a Proton folder or an .mbox file.
+28: At most 3 email texts for each contact.
+29: At most 1,500 characters for each text.
+30: At most 15 subject lines for each contact.
+34: The pattern for "the start of an old email": "On ... wrote:" in English, "Le ... a écrit" in French...
+35: ...Dutch, German, then Spanish, Italian, Portuguese and Polish (line 36), and the lines that Proton and other programs add. "|" means "or".
+39: Function 1: from HTML to plain text.
+41: Remove <style> and <script> blocks first: they hold code, not words.
+42: Remove every other <tag>. [^>]+ means "one or more characters that are not >".
+43: Turn &amp; &eacute; etc. back into & é.
+46: Function 2: the readable text of one email.
+48: Ask for the plain text part; if there is none, the HTML part.
+49: No text part at all (for example, only an attachment)...
+50: ...give back empty text.
+51: "try": some emails have a broken or unknown character set...
+53: ...then we skip the text instead of stopping the whole script.
+54: Found in a test: an email can name a charset that does not exist. Python cannot decode it.
+55: Take the raw bytes and read them as UTF-8. errors="replace" puts a ? mark for a byte it cannot read.
+56: If we got HTML...
+57: ...turn it into plain text.
+58: split() cuts at every space and new line; join puts one space between the words.
+59: Cut at the first quote start, and keep only the part before it: the new text of this email.
+62: The main function.
+64: The set of kept addresses. A set is fast for the question "is this address in it?".
+65: An empty dictionary: one entry for each contact.
+67: For each contact: subject lines, texts they wrote, and texts they only received.
+69: Go through every email of the export. The path is in band.txt.
+70: The sender's address, in lower case.
+71: All people in From, To and Cc.
+72: The subject line ("" if there is none).
+73: The text of this email, from function 2.
+74: Loop over the people in this email.
+75: Lower case, so Anna@X.ch and anna@x.ch are the same.
+76: Not a kept contact...
+77: ...continue = go to the next file.
+77: ...skip.
+79: Add the subject, if we have fewer than 15 and it is not already there.
+81: The contact wrote this email: their own words, the most useful...
+81: Why the limit: we keep only MAX_TEXTS texts in the end, so we stop collecting after that.
+82: The contact wrote this email, and we have fewer than MAX_TEXTS of their own texts.
+83: ...save it as an own text, cut to 1,500 characters.
+84: The contact only received it...
+84: Somebody else wrote it to the contact. A separate count, so their own texts still come first.
+85: ...save it as an other text.
+87: Why: own words tell most about who the contact is.
+89: Own texts first, then other texts; keep the first 3. pop() takes the list out of the dictionary.
+91: Save everything as JSON. ensure_ascii=False keeps é and ü readable.
+93: Count the contacts with no text at all...
+97: ...and print a short report.
+100: Run the main function.

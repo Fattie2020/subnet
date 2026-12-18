@@ -1,0 +1,51 @@
+# Notes for scripts/review_server.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+9: The barrier we found: bands got stuck when they had to edit CSV files.
+10: Changes go to their own file. Before, a new AI run wrote over the band's answers.
+11: 127.0.0.1 means "this computer". The page is not on the internet.
+12: http.server is part of Python, so there is no web framework to install or explain.
+17: csv: read and write tables. json: the format in which the page and the server talk.
+19: subprocess and sys: run export.py from the page, with the same Python.
+21: webbrowser: open the page for the band. http.server: the small web server.
+24: The port: the "door number" of our server on this computer.
+24: Only this computer can open the page.
+27: The band's next steps after the list is made. The admin's !help says the same.
+37: The columns the band can change. email is here so that each row is known by its address; the page does not let the band edit it.
+38: Five subject lines are enough to remember a person and keep the table short.
+41: Function: read a CSV file into a list of rows.
+46: Function: a dictionary email -> row, so we find a contact's row fast.
+54: Function: the band's earlier changes. No file yet means no changes.
+60: Function: every row for the page.
+67: The band's correction if there is one, otherwise the model's answer.
+71: group, last_date and subjects only help the band; they are not saved.
+74: Why .get: a missing contact in bodies.json must not stop the page.
+75: .get(key, default): the value, or the default if the key is not there.
+76: The first subject lines, with | between them.
+81: Function: save the changes.
+82: Only changed rows are kept. An unchanged row can still get a better answer from a new AI run.
+85: Compare each row with the model's answer, column by column.
+86: The model's row for this email, or None if the page sends an email we do not know.
+87: None: the page was opened before a new AI run.
+88: continue: skip this row, save the others.
+90: row.get(column, ""): a missing field counts as empty, so a bad row does not stop the save.
+91: One different column is enough: save the whole row and go to the next one.
+94: extrasaction="ignore": the read-only columns from the page are not written.
+100: Function: make the list. It runs export.py, so the logic is in one place only.
+104: Show the next steps only when export.py worked.
+106: export.py failed, or wrote no file: send its report (with the error) and an empty list.
+107: The page shows the report, so the band reads what went wrong.
+111: http.server needs a class: it calls do_GET and do_POST for each request. It is the only class in the project.
+112: Function: send an answer to the browser.
+118: GET: the browser asks for something. "/" is the page, "/data" is the table.
+126: POST: the browser sends the table back to save it.
+128: Security: only our own page may save. Another web site open in the same browser is refused (403).
+131: Read the sent table and save it first, also for "make my list".
+131: try: the page could send something that is not our table.
+132: Read the page's table (JSON) and save the corrections.
+133: These errors come from bad input. We catch them, so the server keeps running.
+134: Without an answer the page would wait for ever.
+135: Send the error as the report.
+136: return: stop here, do not save or export.
+145: The main steps: start the server, open the page, then wait for the browser.
+148: The port is taken: usually an older review window. Without this, the band sees a long Python error.

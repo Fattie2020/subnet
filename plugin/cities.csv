@@ -1,0 +1,165 @@
+name,city,country,continent,lat,lon
+Amsterdam,Amsterdam,Netherlands,Europe,52.374,4.890
+Antwerp,Antwerp,Belgium,Europe,51.220,4.400
+Antwerpen,Antwerp,Belgium,Europe,51.220,4.400
+Bad Bonn,Düdingen,Switzerland,Europe,46.849,7.186
+Barreiro,Barreiro,Portugal,Europe,38.663,-9.072
+Berlin,Berlin,Germany,Europe,52.524,13.411
+Bern,Bern,Switzerland,Europe,46.948,7.447
+Bologna,Bologna,Italy,Europe,44.494,11.339
+Bonn,Bonn,Germany,Europe,50.734,7.095
+Bordeaux,Bordeaux,France,Europe,44.841,-0.580
+Bremen,Bremen,Germany,Europe,53.076,8.807
+Brest,Brest,France,Europe,48.390,-4.486
+Bristol,Bristol,United Kingdom,Europe,51.455,-2.597
+Brussels,Brussels,Belgium,Europe,50.850,4.349
+Bruxelles,Brussels,Belgium,Europe,50.850,4.349
+Budapest,Budapest,Hungary,Europe,47.498,19.040
+DC,Washington,United States,North America,38.895,-77.036
+Düdingen,Düdingen,Switzerland,Europe,46.849,7.186
+Flaujac-gare,Flaujac-Gare,France,Europe,44.711,1.791
+Freiburg,Freiburg,Germany,Europe,47.996,7.852
+Fribourg,Fribourg,Switzerland,Europe,46.802,7.151
+Geneva,Geneva,Switzerland,Europe,46.202,6.146
+Genève,Geneva,Switzerland,Europe,46.202,6.146
+Ghent,Ghent,Belgium,Europe,51.050,3.717
+Gent,Ghent,Belgium,Europe,51.050,3.717
+Gigors,Gigors,France,Europe,44.793,5.107
+Glarus,Glarus,Switzerland,Europe,47.040,9.068
+Lausanne,Lausanne,Switzerland,Europe,46.516,6.633
+Leuven,Leuven,Belgium,Europe,50.880,4.701
+London,London,United Kingdom,Europe,51.509,-0.126
+Lyon,Lyon,France,Europe,45.749,4.848
+Marseille,Marseille,France,Europe,43.297,5.381
+Metz,Metz,France,Europe,49.119,6.173
+Milano,Milan,Italy,Europe,45.464,9.190
+Milan,Milan,Italy,Europe,45.464,9.190
+Nantes,Nantes,France,Europe,47.217,-1.553
+New York,New York,United States,North America,40.714,-74.006
+Paris,Paris,France,Europe,48.853,2.349
+Petit Bain,Paris,France,Europe,48.853,2.349
+Poitiers,Poitiers,France,Europe,46.583,0.343
+Poland,_no city,Poland,Europe,,
+Porto,Porto,Portugal,Europe,41.148,-8.611
+Prague,Prague,Czechia,Europe,50.088,14.421
+Rome,Rome,Italy,Europe,41.892,12.511
+Rotterdam,Rotterdam,Netherlands,Europe,51.922,4.479
+Strasbourg,Strasbourg,France,Europe,48.584,7.746
+Talence,Talence,France,Europe,44.808,-0.589
+The Hague,The Hague,Netherlands,Europe,52.077,4.299
+Vaulx-en-Velin,Vaulx-en-Velin,France,Europe,45.787,4.925
+Vevey,Vevey,Switzerland,Europe,46.463,6.843
+Vienna,Vienna,Austria,Europe,48.208,16.372
+Wien,Vienna,Austria,Europe,48.208,16.372
+Yverdon,Yverdon,Switzerland,Europe,46.779,6.641
+Zurich,Zurich,Switzerland,Europe,47.367,8.550
+Zürich,Zurich,Switzerland,Europe,47.367,8.550
+Brussel,Brussels,Belgium,Europe,50.850,4.349
+Anvers,Antwerp,Belgium,Europe,51.220,4.400
+Gand,Ghent,Belgium,Europe,51.050,3.717
+Liège,Liège,Belgium,Europe,50.634,5.567
+Luik,Liège,Belgium,Europe,50.634,5.567
+Liege,Liège,Belgium,Europe,50.634,5.567
+Den Haag,The Hague,Netherlands,Europe,52.077,4.299
+Utrecht,Utrecht,Netherlands,Europe,52.091,5.122
+Nijmegen,Nijmegen,Netherlands,Europe,51.843,5.853
+Groningen,Groningen,Netherlands,Europe,53.219,6.567
+Eindhoven,Eindhoven,Netherlands,Europe,51.441,5.478
+Lille,Lille,France,Europe,50.634,3.055
+Toulouse,Toulouse,France,Europe,43.604,1.444
+Rennes,Rennes,France,Europe,48.111,-1.674
+Montpellier,Montpellier,France,Europe,43.611,3.876
+Nancy,Nancy,France,Europe,48.684,6.185
+Dijon,Dijon,France,Europe,47.313,5.014
+Grenoble,Grenoble,France,Europe,45.179,5.715
+Nice,Nice,France,Europe,43.703,7.266
+Rouen,Rouen,France,Europe,49.443,1.099
+Clermont-Ferrand,Clermont-Ferrand,France,Europe,45.780,3.087
+Cologne,Cologne,Germany,Europe,50.933,6.950
+Köln,Cologne,Germany,Europe,50.933,6.950
+Koln,Cologne,Germany,Europe,50.933,6.950
+Munich,Munich,Germany,Europe,48.137,11.575
+München,Munich,Germany,Europe,48.137,11.575
+Hamburg,Hamburg,Germany,Europe,53.551,9.993
+Hambourg,Hamburg,Germany,Europe,53.551,9.993
+Leipzig,Leipzig,Germany,Europe,51.340,12.371
+Dresden,Dresden,Germany,Europe,51.051,13.738
+Frankfurt,Frankfurt,Germany,Europe,50.116,8.684
+Francfort,Frankfurt,Germany,Europe,50.116,8.684
+Stuttgart,Stuttgart,Germany,Europe,48.782,9.177
+Düsseldorf,Düsseldorf,Germany,Europe,51.223,6.779
+Duesseldorf,Düsseldorf,Germany,Europe,51.223,6.779
+Hannover,Hanover,Germany,Europe,52.371,9.733
+Hanover,Hanover,Germany,Europe,52.371,9.733
+Basel,Basel,Switzerland,Europe,47.558,7.573
+Bâle,Basel,Switzerland,Europe,47.558,7.573
+Basle,Basel,Switzerland,Europe,47.558,7.573
+Berne,Bern,Switzerland,Europe,46.948,7.447
+Genf,Geneva,Switzerland,Europe,46.202,6.146
+Ginevra,Geneva,Switzerland,Europe,46.202,6.146
+Luzern,Lucerne,Switzerland,Europe,47.050,8.306
+Lucerne,Lucerne,Switzerland,Europe,47.050,8.306
+Graz,Graz,Austria,Europe,47.067,15.442
+Linz,Linz,Austria,Europe,48.306,14.286
+Vienne,Vienna,Austria,Europe,48.208,16.372
+Torino,Turin,Italy,Europe,45.070,7.687
+Turin,Turin,Italy,Europe,45.070,7.687
+Roma,Rome,Italy,Europe,41.892,12.511
+Napoli,Naples,Italy,Europe,40.852,14.268
+Naples,Naples,Italy,Europe,40.852,14.268
+Firenze,Florence,Italy,Europe,43.779,11.246
+Florence,Florence,Italy,Europe,43.779,11.246
+Venezia,Venice,Italy,Europe,45.437,12.333
+Venice,Venice,Italy,Europe,45.437,12.333
+Genova,Genoa,Italy,Europe,44.405,8.944
+Genoa,Genoa,Italy,Europe,44.405,8.944
+Milan,Milan,Italy,Europe,45.464,9.190
+Madrid,Madrid,Spain,Europe,40.416,-3.703
+Barcelona,Barcelona,Spain,Europe,41.389,2.159
+Barcelone,Barcelona,Spain,Europe,41.389,2.159
+Valencia,Valencia,Spain,Europe,39.474,-0.380
+Sevilla,Seville,Spain,Europe,37.383,-5.973
+Seville,Seville,Spain,Europe,37.383,-5.973
+Bilbao,Bilbao,Spain,Europe,43.263,-2.925
+Lisboa,Lisbon,Portugal,Europe,38.725,-9.150
+Lisbon,Lisbon,Portugal,Europe,38.725,-9.150
+Lisbonne,Lisbon,Portugal,Europe,38.725,-9.150
+Porto,Porto,Portugal,Europe,41.148,-8.611
+Praha,Prague,Czechia,Europe,50.088,14.421
+Prag,Prague,Czechia,Europe,50.088,14.421
+Brno,Brno,Czechia,Europe,49.195,16.608
+Warszawa,Warsaw,Poland,Europe,52.230,21.012
+Warsaw,Warsaw,Poland,Europe,52.230,21.012
+Varsovie,Warsaw,Poland,Europe,52.230,21.012
+Kraków,Krakow,Poland,Europe,50.061,19.937
+Krakow,Krakow,Poland,Europe,50.061,19.937
+Cracovie,Krakow,Poland,Europe,50.061,19.937
+Wrocław,Wroclaw,Poland,Europe,51.103,17.030
+Wroclaw,Wroclaw,Poland,Europe,51.103,17.030
+Poznań,Poznan,Poland,Europe,52.407,16.930
+Poznan,Poznan,Poland,Europe,52.407,16.930
+Copenhagen,Copenhagen,Denmark,Europe,55.676,12.566
+København,Copenhagen,Denmark,Europe,55.676,12.566
+Copenhague,Copenhagen,Denmark,Europe,55.676,12.566
+Aarhus,Aarhus,Denmark,Europe,56.157,10.211
+Stockholm,Stockholm,Sweden,Europe,59.329,18.069
+Göteborg,Gothenburg,Sweden,Europe,57.707,11.967
+Gothenburg,Gothenburg,Sweden,Europe,57.707,11.967
+Malmö,Malmo,Sweden,Europe,55.606,13.001
+Oslo,Oslo,Norway,Europe,59.913,10.746
+Bergen,Bergen,Norway,Europe,60.393,5.324
+Helsinki,Helsinki,Finland,Europe,60.170,24.935
+Ljubljana,Ljubljana,Slovenia,Europe,46.051,14.505
+Zagreb,Zagreb,Croatia,Europe,45.814,15.978
+Bratislava,Bratislava,Slovakia,Europe,48.148,17.107
+Leeds,Leeds,United Kingdom,Europe,53.796,-1.548
+Manchester,Manchester,United Kingdom,Europe,53.481,-2.237
+Glasgow,Glasgow,United Kingdom,Europe,55.865,-4.258
+Edinburgh,Edinburgh,United Kingdom,Europe,55.952,-3.196
+Londres,London,United Kingdom,Europe,51.509,-0.126
+Dublin,Dublin,Ireland,Europe,53.333,-6.249
+Athens,Athens,Greece,Europe,37.984,23.728
+Athènes,Athens,Greece,Europe,37.984,23.728
+Vicq sur Breuilh,Vicq-sur-Breuilh,France,Europe,45.647,1.381
+Vicq-sur-Breuilh,Vicq-sur-Breuilh,France,Europe,45.647,1.381
+Dubai,Dubai,United Arab Emirates,Asia,25.205,55.271

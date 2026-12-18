@@ -1,0 +1,24 @@
+# Notes for plugin/guide.py — one note per line number.
+
+1: The opening block: what the file holds and why.
+7: Why: a band sees only private messages, so every message says what happened and what to do next.
+9: Soulseek shows one block of text, so lists are numbered 1) 2) 3) in one line.
+12: The room and the file name are here, so every text uses the same words.
+15: The first answer to a plain message. It says that the admin is a program, so nobody waits for a person.
+18: Just after login, Nicotine+ does not know the room yet. Without this text, a member would hear "you are not a member".
+20: For people outside the room: how to join, step by step.
+25: The full steps for a band. The Excel warning: a spreadsheet changes the file format.
+28: A folder for buddies only: the band must add the admin as a buddy, or the admin cannot see it.
+34: The answer for !approve, !reject or !remove without a name. {command} is filled in.
+36: {command} is a hole that .format() fills later with the word the person typed.
+38: f"..." fills {LIST_NAME} now. In NOT_FOUND, {{x}} (two brackets) stays {x} for .format() later.
+41: Sent when no file list came in 2 minutes: the band app is offline, blocks us, or its port is closed.
+47: The most common mistakes: a wrong file name, the admin is not a buddy, the share was not read again.
+52: Two files with the same name: the admin does not guess which one is right.
+57: Sent after 10 minutes. The usual cause: both computers have a closed port, so Soulseek cannot connect them.
+64: The problems from check.py, and the one fix that always works: make the list again.
+64: The band knows that a person checks next, and that it gets a message.
+70: For the moderators: a new list waits, with the exact commands to type.
+72: The band hears the result itself; before, a moderator had to tell it.
+75: The reason from the moderator goes to the band.
+77: A band is never removed without a message.

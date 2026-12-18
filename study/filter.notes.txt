@@ -1,0 +1,52 @@
+# Notes for scripts/filter.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+11: Why we do not drop people the band never wrote to. This was a rule first; we removed it.
+15: csv: the standard library tool to read and write tables.
+19: The input: the table made by extract.py.
+20: Output 1: the contacts we keep.
+21: Output 2: the contacts we remove, with the reason. We keep them to check our rules.
+23: The band members' own names and addresses come from band.txt: the band gives them in settings.py.
+26: read_list turns "a, b" into a list in square brackets. These people are not contacts: they ARE the band.
+30: A list of words. If the part before the @ has one of them, a machine sent the email.
+33: A list of company names. "proton.me", not "proton": people with a private protonmail.com address are real contacts.
+39: Function 1: decide about one contact. It gives back a reason, or "" (empty text) to keep.
+41: The mailbox = the part before the @. split("@") cuts the address in two; [0] takes the first part.
+42: Found in a test: a To line can say "bob" or "undisclosed-recipients", without an address.
+43: A real address has exactly one @ and a dot in the domain. If not, we cannot write to it.
+44: The reason goes into contacts_dropped.csv, so the band sees why.
+46: Rule 0, first of all: the address is a member address, or the full name is a member name...
+47: ...drop it, with the reason "band member".
+48: Rule 1: only seen in cc...
+49: ...drop. Most are other bands on group emails.
+50: Rule 2: look at each robot word...
+51: ...if the mailbox has this word in it...
+52: ...drop. "return" stops the function here, so the next rules do not run.
+53: Rule 3: look at each service word...
+54: ...if the domain has this word in it...
+55: ...drop.
+56: No rule matched: keep. The ORDER of the rules decides which reason we write.
+59: Function 2: write a list of rows to a CSV file.
+60: Open the file for writing. "with" closes it at the end.
+60: encoding="utf-8": the same on every computer.
+61: A tool that writes dictionaries as rows, with these column names.
+62: Write the first line with the column names.
+63: Write all the rows.
+66: The main function: the plan of the whole script.
+67: Read the whole input table. Each row becomes a dictionary.
+67: with ... as file: open the file, and close it again when the block ends.
+68: DictReader reads the table; each row becomes a dictionary (column name -> value).
+69: fieldnames = the column names. We take them from the file, so an empty table still has them.
+70: list() reads all rows into memory.
+71: An empty list for the contacts we keep...
+72: ...and one for the contacts we drop.
+73: Loop: once for each contact.
+74: Ask function 1 for a reason.
+75: No reason ("")...
+76: ...keep the contact.
+77: A reason...
+78: ...drop it. {**contact, "reason": ...} = a copy of the row with one more column.
+80: Save the kept contacts.
+81: Save the dropped contacts, with the extra column "reason".
+82: Print a short report in the terminal.
+85: Run the main function.

@@ -1,0 +1,16 @@
+# Notes for scripts/band.py — one note per line number.
+
+1: The opening block: what the file holds and who uses it.
+4: "key = value" lines: a person can open band.txt and read or fix it in any text editor.
+9: sys.exit(text) stops the script and shows the text: a clear line instead of a Python error.
+11: The path at the top, as a constant. band.txt is in .gitignore: it holds private addresses.
+12: Without these three answers no step can work. The member lists may be empty.
+15: Function: read every "key = value" line into a dictionary, and stop with advice if band.txt is missing or not complete.
+17: No band.txt: the band skipped the questions. Say how to answer them.
+22: A line without "=" (an empty line) is skipped.
+23: split("=", 1): split only at the first "=", so a value may contain "=" itself.
+24: strip() removes the spaces around the key and the value.
+26: An empty or missing answer: stop and say which one.
+31: Function: turn a text with commas into a list.
+32: Small letters, so "Ann Lee" and "ann lee" count as the same person.
+35: An empty item (two commas in a row, or a comma at the end) is skipped.

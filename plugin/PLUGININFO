@@ -1,0 +1,4 @@
+Version = "2026-12-17"
+Authors = ["Subnet"]
+Name = "Subnet admin"
+Description = "Keeps the Subnet contact book: room members upload lists, moderators approve, the book is a shared folder tree."

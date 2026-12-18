@@ -1,0 +1,27 @@
+# Notes for scripts/baseline.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+7: Baseline: a reference answer to compare our small model with.
+8: Measuring tool only: Sonnet's answers never go into the shared book.
+9: Ethics: the email text leaves this computer. We decided this first, in EVOLUTION.md.
+10: The cost, written before running, as CLAUDE.md asks.
+11: The key is read from a private file, never written in the code.
+15: csv: read and write tables.
+16: json: read bodies.json.
+18: anthropic: the official library to ask Claude models over the internet.
+20: Reuse the exact same instruction, answer form and question text as classify.py: a fair comparison.
+25: Claude Sonnet 5.5, a large remote model.
+28: The main function.
+29: Read all kept contacts.
+31: Read the email texts.
+33: The client reads the key from the ANTHROPIC_API_KEY variable.
+35: Loop over all contacts.
+37: messages.parse: ask the model and check the answer against the Answer form.
+38: system = our rules. max_tokens: the longest answer we allow.
+39: user = the contact's emails, built by classify.py's make_question.
+40: The answer, already read into the three fields.
+41: Save the three answers in the contact's row.
+44: Show progress in the terminal.
+46: Write the table with the new columns.
+50: Print a short report.
+53: Run the main function.

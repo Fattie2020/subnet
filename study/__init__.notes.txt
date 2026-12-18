@@ -1,0 +1,42 @@
+# Notes for plugin/__init__.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+8: Nicotine+ requires a class named Plugin: the one exception to our "no classes" rule.
+10: The rule of this file: a band never waits without news.
+14: os: folders.
+16: events: Nicotine+'s message board, and its timer (events.schedule).
+17: BasePlugin: what every Nicotine+ plugin is built on.
+19: Our own parts. Nicotine+ adds this folder to the search path, so plain imports work.
+25: The admin's data folder, in the home folder of the computer.
+26: How long we wait for a file list (2 minutes) and for a download (10 minutes) before we tell the band.
+28: The room events we listen for (checked in the Nicotine+ 3.3.11 source, chatrooms.py).
+32: The class. "self" is the plugin itself.
+34: init: Nicotine+ calls this when the plugin starts.
+36: Point the scripts to the admin's folders instead of the project's.
+40: The list of ID codes lives in the admin folder, not in the folder where Nicotine+ started.
+41: The map library comes from the plugin folder (self.path), so it is found from anywhere.
+46: Dictionaries: band name -> the number of its timer, so we can stop the timer when the answer comes.
+48: Two programs that answer each other could talk forever; one welcome per person stops that.
+50: disable: stop listening when the plugin is switched off.
+55: A short name for "send a private message"; show_ui=False: no chat window opens on the admin.
+58: Called on a room change. Sync the buddies, and log who lost trust.
+63: !submit: ask for the band's file list, start the 2-minute timer, and tell the band.
+65: events.schedule(seconds, function, arguments) calls the function later. Nicotine+ runs it in its main thread (checked in events.py).
+69: The timer ran out. pop() removes the band; if it was still there, no list came: tell the band why.
+73: The same for the download.
+77: A file list arrived. Only for bands that sent !submit.
+82: The list came: stop the timer, so the band gets no wrong warning.
+83: Collect every file named contacts.csv, in public and buddy-only folders.
+88: None, two or more, or exactly one: each case gets its own answer.
+94: Exactly one: download it, start the 10-minute timer, and tell the band.
+98: A band's "upload" is a finished download for the admin. Only files we asked for are checked.
+103: Check the file and, if good, put it in pending/.
+107: Good: tell the band and every moderator, with the number of contacts.
+112: Called on every private message. The order of the checks matters.
+114: Plain text: the welcome, once per person.
+118: Just after login the room is unknown; we say "wait" instead of "you are not a member".
+120: Not a member: how to join.
+122: !submit needs Nicotine+ itself, so it is here, not in commands.py.
+127: Every other command: commands.py decides; we send the answers.
+130: Messages for other people, e.g. "your list is in the book" for the band.
+134: The book changed: rescan, so search and browse show the new files.

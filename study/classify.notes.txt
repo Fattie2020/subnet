@@ -1,0 +1,61 @@
+# Notes for scripts/classify.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+11: The answer form: a "class" here is only a description of five fields.
+14: The text for the model is in prompt.py; the test of other models is in test_model.py.
+17: Saving each answer at once means a stopped run loses nothing, and a second run is fast.
+18: Only changed questions go to the model again, so the saved answers never get out of date.
+21: csv: read and write tables.
+22: hashlib makes a short fingerprint of a text (standard library).
+23: json: read bodies.json.
+24: os: check if the file of saved answers exists.
+25: sys.exit: stop with a clear message.
+26: Literal: "only one of these exact words".
+28: mlx_lm: runs language models on Apple chips (MLX).
+29: outlines: forces the model's answer into our form.
+30: pydantic: describes the form (BaseModel) and checks answers against it.
+32: The instruction for the model, from prompt.py.
+37: .jsonl = one JSON answer per line. We add a line after every contact, so nothing is lost if the run stops.
+38: The model: Gemma 4 E4B, 4-bit (compressed). About 4 GB.
+42: category must be one of these words. Any other word is impossible.
+43: city: free text (a city name, or "unknown").
+44: company: the name of the venue, label or magazine, as free text.
+45: job_title: what the person does there, as free text.
+46: is_person: true or false.
+50: Function: build the text about one contact that the model reads. baseline.py uses it too.
+52: Name, address and subject lines...
+54: ...then each email text...
+56: ...joined with new lines into one text.
+59: Function: load the model. The first time, this downloads about 4 GB.
+61: The model files and the tokenizer (it turns text into numbers).
+62: Any error here means: no internet, a full disk, or a broken download. We show the error and the advice.
+65: Wrap the model with Outlines, and return it with the tokenizer.
+68: Function: load the answers of earlier runs into a dictionary.
+74: try: if the line is not complete JSON, the next line does not run.
+75: json.loads reads one saved answer.
+76: A stopped run (power cut, Ctrl+C) can leave half a line. Without this, every later run stops here.
+77: continue = skip this line. The model answers this contact again.
+82: Function: one code for model + full question. Same code = same question = we can reuse the answer.
+84: sha256 turns any text into a 64-character code. A change of one letter gives a different code.
+87: Function: ask the model about every contact. test_model.py uses it too, with another model.
+90: Loop over the contacts; enumerate counts them from 1.
+91: Why two turns: the model can tell our rules apart from the email text.
+93: system = our rules; user = the contact's emails. "role" here is the chat library's word, not our column.
+95: Turn the messages into the exact text format that this model was trained on...
+96: ...with thinking off.
+97: The fingerprint of this question.
+98: Only a new question goes to the model; the slow part is skipped for the rest.
+99: Ask the model; Outlines forces the form. The answer text is kept in the dictionary.
+100: "a" = append: add at the end, keep what is there.
+102: try: the model's answer can be cut off at max_tokens, and then it is not complete JSON.
+103: Check the answer against the Answer form (category from the list, the five fields).
+104: ValueError: the answer does not fit the form.
+105: We do not stop the whole run for one contact.
+106: "unknown": the band sees it on the review page and fixes it by hand.
+107: Save the answers in the contact's row.
+112: Show progress in the terminal.
+115: Function: read the kept contacts and the email texts from bodies.py.
+123: Function: write the table with the new columns, and print a short report.
+132: Run the three steps only when this file is started directly, not when another script imports it.
+134: No contacts left after filter.py: say it clearly instead of loading the model for nothing.
+135: sys.exit stops the program with this message.

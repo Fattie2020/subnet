@@ -1,0 +1,28 @@
+# Notes for scripts/colleagues.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+7: The barrier we found: the AI reads one person at a time and does not see colleagues.
+8: A work domain (@petitbain.org) is a place. One known city is enough for all its people.
+9: A free-mail domain (@gmail.com) says nothing about the place, so the company name joins people.
+10: The group also helps on the review page: sort by it, and colleagues are next to each other.
+15: sys: to stop with a clear message.
+17: Input and output paths at the top, as constants.
+19: Free-mail and internet-provider domains: many unrelated people share them.
+23: The two columns that colleagues share. Job title and category are personal, so they are not copied.
+26: Function: is the value a real answer? The AI writes "unknown" when it does not know.
+30: Function: the group of a contact.
+32: The domain: the part after the @.
+33: A work domain is the group.
+35: Free mail without a company: no group, so nothing is filled.
+37: Small letters, so "Club Example" and "club example" are the same group.
+41: Read all contacts.
+44: First pass: collect what is known for each group.
+48: No group: skip this contact.
+53: Keep the first known value. Later ones do not replace it.
+56: Second pass: fill the gaps. A person's own answer is never replaced.
+60: dict(contact): a copy, so the input rows stay as they were.
+63: Fill only if there is a group, the cell is blank and the group knows a value.
+65: Count the filled gaps, to report them and write them in EVOLUTION.md.
+68: No rows: rows[0] in the next line would fail, so we stop with a message first.
+69: The message says which file to look at.
+71: The columns of the output: the input columns plus "group".

@@ -1,0 +1,58 @@
+# Notes for plugin/tree.py — one note per line number.
+
+1: The opening block: what goes in, what comes out, and why.
+8: The key idea: Soulseek searches names, so the folder path carries the data.
+10: Build again from zero each time: simpler than changing single files, and nothing old stays.
+11: Standard library only: Nicotine+ for Mac and Windows has its own closed Python.
+15: csv: read the contact lists and the city list.
+16: os: make folders and join path parts.
+17: shutil: delete the old tree with everything in it.
+19: The moderator-approved lists, one per band.
+20: The shared folder that Nicotine+ shows to members.
+22: Folder for contacts without a city.
+23: Folder for cities that are not in cities.csv yet.
+24: Characters that Windows, Mac or Linux do not accept in file names.
+25: Long names (120 characters) are cut, so the full path stays short (Windows limit ~260 characters).
+28: Function: read cities.csv into a dictionary.
+29: The key is in small letters, so the spelling of capitals does not matter.
+33: Name and job title are cut; the email is not, because members search for it.
+38: Function: make a text safe as a file name.
+40: Each forbidden character becomes a space.
+41: split and join remove double spaces.
+42: Cut to MAX_NAME characters.
+46: Function: find the city's row in cities.csv. None if the city is missing or unknown.
+50: Found in a test: a company named ".." put the file one folder too high.
+51: lstrip removes dots and spaces at the start. ".." becomes empty, ".hidden" becomes "hidden".
+57: Function: choose the folder for one contact. It gets the row found by place_for.
+60: No city: the contact goes to "_no city/<category>".
+61: Not in the list: "_unknown country/<city>/<category>", so nothing is lost.
+65: Found: continent / country / city / category. The list also joins spellings (Bruxelles = Brussels).
+66: Colleagues share one company folder, so members see who works there without a download.
+67: The company folder only when the company is known.
+72: Function: make the file name for one contact.
+73: Search reads only names, so the name, job title and email go in the file name.
+75: No name: use the part of the email before "@".
+78: Add the job title only when it is known.
+81: The parts are joined with " · ", easy to read and allowed in file names. A space before .txt keeps the email apart from it; the computer still opens the file as text.
+84: Function: the text inside the file, laid out like a business card.
+84: The old code cut the whole name at 120 characters, so a long name cut off the email.
+85: clean the name, then keep its first MAX_PART characters.
+87: The same for the job title.
+88: "booker at Club Example" when both are known; else only the one that is known (86, 88).
+88: The email in full.
+89: Join with " · ". The space before .txt keeps the email apart from the file type.
+95: An empty line between "who" and "where".
+97: No city: say so in plain words.
+99: City known in cities.csv: write city and country.
+101: Category with a capital letter, then the place. Example: "Venue · Vienna, Austria".
+102: Which band shared the contact, and when.
+106: Function: write one contact file.
+107: Look up the city once and use it for both the folder and the text.
+109: Make the folders if they do not exist yet.
+114: The main function.
+116: Delete the old tree.
+119: Loop over the approved lists in a fixed order.
+120: Skip any file that is not a CSV.
+124: One file per contact.
+126: Print a short report.
+129: Run main() only when the file is started directly, not when the plugin imports it.
