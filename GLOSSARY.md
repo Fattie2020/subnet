@@ -81,3 +81,4 @@ Technical words in this project, in plain English. Add a word when it first appe
 - **Do-not-list**: a file of emails that the book never shows, also when a band shares them again.
 - **DNS rebinding**: a trick where a web site points its own name at your computer, to read a local page.
 - **Host header**: the line in a web request that names the site the browser thinks it talks to.
+- **SHA-256 fingerprint (hash)**: a long code computed from a file. One changed byte gives a different code, so it shows if somebody changed the file.

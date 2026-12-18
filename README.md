@@ -84,7 +84,7 @@ Big mailboxes (100,000 emails or more) work. Google Takeout gives the export in 
 **Do not unpack the zips.** Put all the parts in one folder and give that folder. Subnet reads inside the
 archives, one email at a time, so it needs no extra disk space and little memory.
 
-**It takes as long as it takes.** On our test mailbox (2,686 emails, 323 contacts after filtering) the full run took about 12 minutes on a Mac Studio (M1 Ultra), on 2026-12-18: reading the mail took 15 seconds, the AI took 11 minutes (about 2 seconds for each contact). The first run also downloads the AI model (about 4 GB). Your time depends
+**It takes as long as it takes.** On our test mailbox (2,686 emails, 323 contacts after filtering) the full run took about 12 minutes on a Mac Studio (M1 Ultra), on 2026-12-18: reading the mail took 15 seconds, the AI took 11 minutes (about 2 seconds for each contact). The AI model comes in the kit, so nothing is downloaded. Your time depends
 on the size of the mailbox and on the speed of your computer's GPU, which runs the AI model.
 After each run, `data/out/times.txt` shows how long each step took.
 
@@ -149,9 +149,9 @@ Everything happens in Soulseek (or Nicotine+):
 
 1. **Get the kit from the admin.** In Soulseek, look up the admin user `SUBNET`, browse its shared
    files, and download the folder `Subnet kit`. Do not search for the file: other users may share
-   changed copies under the same name. The kit holds the scripts, the AI model (about 4 GB) and the instructions.
+   changed copies under the same name. The kit holds the scripts, the AI model (about 5 GB) and the instructions. Open `START_HERE.html` first.
 2. **Run it.** Double-click `run.command`. It asks five short questions (who you are, where your mail
-   export is), then reads your mail and sorts your contacts. This takes 15 to 60 minutes, plus the first model download; nothing leaves
+   export is), then reads your mail and sorts your contacts. This takes 15 to 60 minutes; nothing leaves
    your computer. At the end a page opens in your browser: you check every contact, mark friends as
    private, and save your list as `contacts.csv`.
 3. **Apply with your list.** In Nicotine+, share `contacts.csv` with the admin and send it the message

@@ -13,6 +13,13 @@ A small web page that runs **only on the band's own computer** (address 127.0.0.
 The band corrects the AI's answers and marks friends as private. "Save and make my list" runs `export.py`.
 Why: the AI makes mistakes; a person decides what leaves the computer. This is our main ethical safeguard.
 
+## kit/make_kit.py — the gift for a new band
+- The admin runs it once after each change. It copies the band scripts, the guides, the logos and the AI model
+  (from the Hugging Face cache) into `kit/Subnet kit/`, and writes `SHA256SUMS.txt`.
+- It starts from an empty folder each time, so no private file (band.txt, data/out) can slip in.
+- `START_HERE.html` and `README.txt` welcome the band: what we promise, four steps, where to get help.
+- `classify.py` uses `model/` when it exists, so a band works offline after the download.
+
 ## plugin/ — a plugin for Nicotine+
 A program on one computer in the Soulseek network. It holds the combined book.
 - Only members of the private room SUBNET can send it a list or see the book.

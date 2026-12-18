@@ -4,6 +4,7 @@
 # Each step still writes its own file in data/out/, so a person can look between steps.
 
 cd "$(dirname "$0")" || exit 1
+mkdir -p data/out  # Soulseek does not share empty folders, so the kit may not have it
 set -e
 
 # The name, drawn from left to right in light dots, made from the logo (assets/subnet.png). Only for the look.
@@ -60,7 +61,7 @@ if [ "$free_gb" -lt 6 ]; then
     read -r -p "Press Enter to close."
     exit 1
 fi
-echo "Step 4 of 5: the AI reads the emails (the first time it downloads about 4 GB, so stay online; then it can take one hour)"
+echo "Step 4 of 5: the AI reads the emails (this can take 15 to 60 minutes; let your computer rest)"
 timed caffeinate -i uv run --no-project --with mlx-lm --with outlines python -u scripts/classify.py
 echo "Step 5 of 5: fill gaps from colleagues at the same place"
 timed uv run --no-project python scripts/colleagues.py

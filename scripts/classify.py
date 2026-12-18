@@ -36,6 +36,7 @@ BODIES_FILE = "data/out/bodies.json"
 OUTPUT_FILE = "data/out/contacts_classified.csv"
 SAVED_FILE = "data/out/answers_saved.jsonl"  # one saved answer per line
 MODEL = "mlx-community/gemma-4-e4b-it-4bit"
+MODEL_FOLDER = "model"  # the kit brings the model here, so no download is needed
 
 
 class Answer(BaseModel):
@@ -57,6 +58,8 @@ def make_question(contact, body):
 
 
 def load_model(model_name):
+    if os.path.isdir(MODEL_FOLDER):
+        model_name = MODEL_FOLDER  # the copy from the kit: works offline
     try:
         model_files, tokenizer = mlx_lm.load(model_name)
     except Exception as error:

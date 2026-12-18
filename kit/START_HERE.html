@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to Subnet</title>
+<style>
+  :root { --ink: #2a2a24; --salmon: #d9675a; --gold: #c9a227; --magenta: #b93aa8; --lavender: #a9a8d6; --paper: #fdfcf8; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Georgia, "Iowan Old Style", serif; }
+  header img { mix-blend-mode: multiply; display: block; width: 100%; max-width: 1100px; margin: 0 auto; }
+  main { max-width: 40em; margin: 0 auto; padding: 0 1.2em 4em; }
+  h1 { font: 700 1.9em/1.2 system-ui, sans-serif; margin: 0.2em 0 0.4em; }
+  h2 { font: 700 1.15em system-ui, sans-serif; margin: 2.2em 0 0.5em; border-bottom: 3px solid var(--gold); display: inline-block; }
+  .letter { font-size: 1.08em; }
+  ol.steps { list-style: none; padding: 0; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding: 0.9em 1em 0.9em 3.6em; margin: 0.9em 0;
+                background: white; border: 2px solid var(--ink); border-radius: 14px 4px 14px 4px; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0.8em; top: 0.75em; width: 1.8em; height: 1.8em;
+                        border-radius: 50%; background: var(--salmon); color: white; text-align: center;
+                        font: 700 1em/1.8em system-ui, sans-serif; }
+  ol.steps li:nth-child(2)::before { background: var(--gold); }
+  ol.steps li:nth-child(3)::before { background: var(--magenta); }
+  ol.steps li:nth-child(4)::before { background: var(--lavender); color: var(--ink); }
+  code { background: #f1eee4; padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.88em; }
+  .promise { background: var(--lavender); border-radius: 4px 18px 4px 18px; padding: 0.9em 1.2em; margin: 1.5em 0; }
+  .promise ul { margin: 0.3em 0; padding-left: 1.2em; }
+  .small { color: #6b6a60; font-size: 0.9em; }
+  footer { text-align: center; margin-top: 3em; }
+  footer img { mix-blend-mode: multiply; width: 90px; opacity: 0.9; }
+  a { color: var(--magenta); }
+</style>
+</head>
+<body>
+<header><img src="assets/subnet_banner.png" alt="A fish in a net, and the word SUBNET"></header>
+<main>
+
+<h1>Hello, and welcome.</h1>
+<p class="letter">
+You are holding a small tool made by and for bands. Over years of emails, you have met venues,
+festivals, labels and people who helped you play. Subnet turns those emails into a contact list
+that you check yourself, and that you can share with other bands. In return, you see theirs.
+Nobody owns the list. It travels from one computer to another, like the music on Soulseek.
+</p>
+
+<div class="promise">
+<strong>What we promise you</strong>
+<ul>
+  <li>Your emails never leave your computer. The AI runs on your Mac, not on a server.</li>
+  <li>You see every contact before you share anything. You decide.</li>
+  <li>Friends and family stay private: one click marks them, and they are never shared.</li>
+  <li>You can take your list out of the book at any time with <code>!remove</code>.</li>
+</ul>
+</div>
+
+<h2>Before you start</h2>
+<ul>
+  <li>A Mac with an Apple chip (M1 or newer), with about 6 GB of free space.</li>
+  <li>An export of your band's mailbox, <strong>with the Sent folder</strong> (Gmail: Google Takeout, Proton: the export tool).
+      Do not unpack the zip files; Subnet reads inside them.</li>
+  <li>The small program <code>uv</code>. If you do not have it, <code>run.command</code> tells you how to get it.</li>
+  <li>About 15 to 60 minutes. You can make tea; the computer does the work.</li>
+</ul>
+
+<h2>Four steps</h2>
+<ol class="steps">
+  <li><strong>Check that the kit is the real one.</strong> Open Terminal, type <code>cd </code> (with a space), drag this folder into the window and press Enter. Then type
+      <code>shasum -a 256 -c SHA256SUMS.txt</code>. Every line must say <code>OK</code>.
+      If one line says <code>FAILED</code>, delete the kit and download it again from the user <code>SUBNET</code>.</li>
+  <li><strong>Double-click <code>run.command</code>.</strong> It asks five short questions: your band's name,
+      your address, where the mail export is. Then it reads your mail and the AI sorts your contacts.
+      <span class="small">If the Mac does not open it, see "Starting run.command" in HAVING_ISSUES.md.</span></li>
+  <li><strong>Check your list.</strong> A page opens in your browser. Look at every contact, fix what the AI got wrong,
+      mark friends as private, and save. The file is <code>contacts.csv</code>.</li>
+  <li><strong>Join the book.</strong> In Nicotine+, share <code>contacts.csv</code> with the user <code>SUBNET</code>
+      and send it the message <code>!submit</code>. A moderator checks it, and then you can browse the
+      contacts of all the bands.</li>
+</ol>
+
+<h2>If something goes wrong</h2>
+<p>Nothing is lost: your work stays in <code>data/out/</code>. Read <code>HAVING_ISSUES.md</code>, fix the problem,
+and double-click <code>run.command</code> again. It continues where it stopped. You can also ask in the room
+<code>SUBNET</code>, or send the admin <code>!help</code>. We were all new once.</p>
+
+<h2>What is in this folder</h2>
+<ul class="small">
+  <li><code>run.command</code>: starts everything.</li>
+  <li><code>scripts/</code>: the steps, in plain Python. You can read every line.</li>
+  <li><code>model/</code>: the AI model (Gemma 4 E4B, by Google, Apache 2.0 licence; see <code>model/LICENSE.txt</code>).</li>
+  <li><code>BAND_GUIDE.md</code>, <code>HAVING_ISSUES.md</code>: the long guide and the fixes.</li>
+  <li><code>SHA256SUMS.txt</code>: the fingerprints of all files, for step 1.</li>
+</ul>
+
+<footer>
+  <img src="assets/subnet.png" alt="">
+  <p class="small">Made with care, shared for free. Play loud, book kindly.</p>
+</footer>
+</main>
+</body>
+</html>

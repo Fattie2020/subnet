@@ -149,9 +149,13 @@ band that is not a member yet. This is how a new band gets everything it needs t
 
 ```
 Subnet kit/
-  README.txt          step-by-step instructions in plain words (install uv, run each script, check, share)
-  scripts/            settings.py, extract.py, filter.py, bodies.py, classify.py, colleagues.py, review_server.py, export.py, run.command
-  model/              gemma-4-e4b-it-4bit (about 4 GB) + LICENSE + the Gemma use rules
+  START_HERE.html     the welcome page, with the logo: promises, four steps, help
+  README.txt          the same in plain text, with the banner
+  run.command         starts everything
+  scripts/            the scripts a band runs (no study helpers, no plugin, no baseline.py)
+  assets/             banner and logos
+  model/              gemma-4-e4b-it-4bit (about 4.8 GB) + LICENSE.txt (Apache 2.0)
+  BAND_GUIDE.md, HAVING_ISSUES.md
   SHA256SUMS.txt      the hash of every file, to check that nobody changed them
 ```
 
@@ -161,7 +165,9 @@ Subnet kit/
   book folder.
 - **Hash check:** a peer can share a changed copy (for example weights that label contacts wrongly).
   The band compares the hashes with the list that the admin posts. `.safetensors` files cannot run code.
-- **Licence:** the Gemma licence allows sharing if the licence and the use rules go with the model.
+- **Licence:** Gemma 4 is under Apache 2.0, which allows sharing if the licence text goes with the model.
+- **Built by** `kit/make_kit.py` (admin, 2026-12-18). It prints the hash of `SHA256SUMS.txt`; the admin posts
+  it in the room, so a band can check the list itself.
 - **The scripts point to the local model folder**, so `classify.py` does not need Hugging Face.
 
 ## Why not a website

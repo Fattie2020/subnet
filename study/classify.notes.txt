@@ -17,45 +17,48 @@
 32: The instruction for the model, from prompt.py.
 37: .jsonl = one JSON answer per line. We add a line after every contact, so nothing is lost if the run stops.
 38: The model: Gemma 4 E4B, 4-bit (compressed). About 4 GB.
-42: category must be one of these words. Any other word is impossible.
-43: city: free text (a city name, or "unknown").
-44: company: the name of the venue, label or magazine, as free text.
-45: job_title: what the person does there, as free text.
-46: is_person: true or false.
-50: Function: build the text about one contact that the model reads. baseline.py uses it too.
-52: Name, address and subject lines...
-54: ...then each email text...
-56: ...joined with new lines into one text.
-59: Function: load the model. The first time, this downloads about 4 GB.
-61: The model files and the tokenizer (it turns text into numbers).
-62: Any error here means: no internet, a full disk, or a broken download. We show the error and the advice.
-65: Wrap the model with Outlines, and return it with the tokenizer.
-68: Function: load the answers of earlier runs into a dictionary.
-74: try: if the line is not complete JSON, the next line does not run.
-75: json.loads reads one saved answer.
-76: A stopped run (power cut, Ctrl+C) can leave half a line. Without this, every later run stops here.
-77: continue = skip this line. The model answers this contact again.
-82: Function: one code for model + full question. Same code = same question = we can reuse the answer.
-84: sha256 turns any text into a 64-character code. A change of one letter gives a different code.
-87: Function: ask the model about every contact. test_model.py uses it too, with another model.
-90: Loop over the contacts; enumerate counts them from 1.
-91: Why two turns: the model can tell our rules apart from the email text.
-93: system = our rules; user = the contact's emails. "role" here is the chat library's word, not our column.
-95: Turn the messages into the exact text format that this model was trained on...
-96: ...with thinking off.
-97: The fingerprint of this question.
-98: Only a new question goes to the model; the slow part is skipped for the rest.
-99: Ask the model; Outlines forces the form. The answer text is kept in the dictionary.
-100: "a" = append: add at the end, keep what is there.
-102: try: the model's answer can be cut off at max_tokens, and then it is not complete JSON.
-103: Check the answer against the Answer form (category from the list, the five fields).
-104: ValueError: the answer does not fit the form.
-105: We do not stop the whole run for one contact.
-106: "unknown": the band sees it on the review page and fixes it by hand.
-107: Save the answers in the contact's row.
-112: Show progress in the terminal.
-115: Function: read the kept contacts and the email texts from bodies.py.
-123: Function: write the table with the new columns, and print a short report.
-132: Run the three steps only when this file is started directly, not when another script imports it.
-134: No contacts left after filter.py: say it clearly instead of loading the model for nothing.
-135: sys.exit stops the program with this message.
+39: The kit puts the model in the folder model/. If it is there, we use it: no download, works offline.
+43: category must be one of these words. Any other word is impossible.
+44: city: free text (a city name, or "unknown").
+45: company: the name of the venue, label or magazine, as free text.
+46: job_title: what the person does there, as free text.
+47: is_person: true or false.
+51: Function: build the text about one contact that the model reads. baseline.py uses it too.
+53: Name, address and subject lines...
+55: ...then each email text...
+57: ...joined with new lines into one text.
+60: Function: load the model. The first time, this downloads about 4 GB.
+61: The model folder from the kit exists...
+62: ...so load the model from there, not from Hugging Face.
+64: The model files and the tokenizer (it turns text into numbers).
+65: Any error here means: no internet, a full disk, or a broken download. We show the error and the advice.
+68: Wrap the model with Outlines, and return it with the tokenizer.
+71: Function: load the answers of earlier runs into a dictionary.
+77: try: if the line is not complete JSON, the next line does not run.
+78: json.loads reads one saved answer.
+79: A stopped run (power cut, Ctrl+C) can leave half a line. Without this, every later run stops here.
+80: continue = skip this line. The model answers this contact again.
+85: Function: one code for model + full question. Same code = same question = we can reuse the answer.
+87: sha256 turns any text into a 64-character code. A change of one letter gives a different code.
+90: Function: ask the model about every contact. test_model.py uses it too, with another model.
+93: Loop over the contacts; enumerate counts them from 1.
+94: Why two turns: the model can tell our rules apart from the email text.
+96: system = our rules; user = the contact's emails. "role" here is the chat library's word, not our column.
+98: Turn the messages into the exact text format that this model was trained on...
+99: ...with thinking off.
+100: The fingerprint of this question.
+101: Only a new question goes to the model; the slow part is skipped for the rest.
+102: Ask the model; Outlines forces the form. The answer text is kept in the dictionary.
+103: "a" = append: add at the end, keep what is there.
+105: try: the model's answer can be cut off at max_tokens, and then it is not complete JSON.
+106: Check the answer against the Answer form (category from the list, the five fields).
+107: ValueError: the answer does not fit the form.
+108: We do not stop the whole run for one contact.
+109: "unknown": the band sees it on the review page and fixes it by hand.
+110: Save the answers in the contact's row.
+115: Show progress in the terminal.
+118: Function: read the kept contacts and the email texts from bodies.py.
+126: Function: write the table with the new columns, and print a short report.
+135: Run the three steps only when this file is started directly, not when another script imports it.
+137: No contacts left after filter.py: say it clearly instead of loading the model for nothing.
+138: sys.exit stops the program with this message.

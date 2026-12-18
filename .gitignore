@@ -15,3 +15,6 @@ data/admin/
 # The band's own settings (name, address, mail folder): personal data
 band.txt
 .claude/handoff.md
+
+# The kit folder that make_kit.py builds (4 GB model inside)
+kit/Subnet kit/

@@ -960,3 +960,17 @@ classify 11 min 15 s, colleagues 0 s. Total about 12 minutes (the earlier README
 **Why:** The README tells bands how long to wait. The clean-up made reading faster, so the old number was wrong.
 **Choices:** The time does not include the first model download. The AI step is almost all of the time.
 **Open:** measured on one fast computer only; a laptop with less GPU will be slower.
+
+## 2026-12-18 — The kit exists: model inside, welcome page, fingerprints
+**What:** `kit/make_kit.py` builds `kit/Subnet kit/` (about 4.8 GB): the band scripts, `run.command`, the
+guides, the logos, the AI model with its licence, a welcome page `START_HERE.html` (logo and colours of the
+fish) and `README.txt` (with the banner), and `SHA256SUMS.txt`. `classify.py` now loads the model from
+`model/` when it is there, so nothing is downloaded. `run.command` makes `data/out/` itself, because
+Soulseek does not share empty folders. Tested: all fingerprints OK; the model loads with the internet off.
+**Why:** The README promised a kit with the model, but it did not exist, and classify.py still downloaded
+4 GB from Hugging Face. A tool that travels "like the music" should not need a company's server.
+**Choices:** Gemma 4 is Apache 2.0 (since April 2026), so sharing is allowed with the licence text
+(`model/LICENSE.txt`); the old note about "Gemma use rules" is gone. The welcome text speaks to the band
+as a person: what we promise, what they need, four steps, "we were all new once". baseline.py (paid API),
+the study helpers and the plugin stay out of the kit.
+**Open:** not yet tested on a band's own laptop; the admin's upload bandwidth for 5 GB per band.
