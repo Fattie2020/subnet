@@ -4,14 +4,13 @@
 # Each step still writes its own file in data/out/, so a person can look between steps.
 
 cd "$(dirname "$0")" || exit 1
-mkdir -p data/out  # Soulseek does not share empty folders, so the kit may not have it
 set -e
 
 # The kit checks itself: every file must match its fingerprint in SHA256SUMS.txt. Done once, then remembered.
-if [ -f SHA256SUMS.txt ] && [ ! -f data/out/kit_checked.txt ]; then
+if [ -f SHA256SUMS.txt ] && [ ! -f kit_checked.txt ]; then
     echo "Checking that the kit is complete and unchanged (about 20 seconds)..."
     if shasum -a 256 -c --quiet SHA256SUMS.txt; then
-        date > data/out/kit_checked.txt
+        date > kit_checked.txt
         echo "The kit is complete. Good."
     else
         echo "Some files are damaged or changed (see above). Please delete this folder and download"
@@ -20,6 +19,18 @@ if [ -f SHA256SUMS.txt ] && [ ! -f data/out/kit_checked.txt ]; then
         exit 1
     fi
 fi
+
+# In a kit, the private work lives in Documents/Subnet, not in the kit: the kit folder is shared on
+# Soulseek, and a new kit replaces it. Shortcuts to the kit's scripts, model and logos make every path work.
+if [ -f SHA256SUMS.txt ]; then
+    kit=$(pwd)
+    home_folder="$HOME/Documents/Subnet"
+    mkdir -p "$home_folder"
+    for part in scripts model assets; do ln -sfn "$kit/$part" "$home_folder/$part"; done
+    cd "$home_folder"
+    echo "Your private files are in Documents/Subnet. Your finished list goes to Documents/Subnet/My contacts."
+fi
+mkdir -p data/out  # Soulseek does not share empty folders
 
 # The name, drawn from left to right in light dots, made from the logo (assets/subnet.png). Only for the look.
 export LC_ALL=en_US.UTF-8

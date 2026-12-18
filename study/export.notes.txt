@@ -2,23 +2,33 @@
 
 1: The opening block: what goes in, what comes out, and why.
 7: A second file shows what stays private, so nothing disappears without a trace.
-9: The last step on the band's computer. Only work contacts leave it.
-10: Data minimisation (GDPR): share only what the network needs.
-11: The person is the final judge, not the model.
-16: csv: read and write tables.
-17: datetime: today's date for date_added.
-18: os: check if the corrections file exists.
-25: These categories never leave the band's computer. A blank category means "nobody judged it", so it stays too.
-26: The columns of the shared file, in this order. The admin (check.py) checks them.
-29: Function: read a CSV file into a list of rows.
-34: Function: the band's corrections, by email address.
-37: The band may not have used the review page yet.
-43: Function: write a list of rows to a CSV file.
-53: isoformat(): the date as 2026-12-17, which sorts correctly as text.
-58: The band's correction replaces the model's whole row.
-59: Small letters and no spaces, so "Venue " and "venue" are the same.
-60: Not shared: write down why and go to the next contact.
-63: The shared row: only the columns the network needs.
-69: The report: how many are shared and how many are kept back.
-70: Nothing to share: the band must check the categories, else it sends an empty list.
-65: added_by stays empty: the band name never goes into the shared list. The admin shows an ID code in the book.
+10: The last step on the band's computer. Only work contacts leave it.
+11: Data minimisation (GDPR): share only what the network needs.
+12: The person is the final judge, not the model.
+17: csv: read and write tables.
+18: datetime: today's date for date_added.
+19: os: check if the corrections file exists.
+20: shutil copies files (standard library).
+27: These categories never leave the band's computer. A blank category means "nobody judged it", so it stays too.
+28: The one folder a person needs to know. data/out is the workshop; My contacts is the shelf.
+29: The columns of the shared file, in this order. The admin (check.py) checks them.
+32: Function: read a CSV file into a list of rows.
+37: Function: the band's corrections, by email address.
+40: The band may not have used the review page yet.
+46: Function: write a list of rows to a CSV file.
+56: isoformat(): the date as 2026-12-17, which sorts correctly as text.
+61: The band's correction replaces the model's whole row.
+62: Small letters and no spaces, so "Venue " and "venue" are the same.
+63: Not shared: write down why and go to the next contact.
+66: The shared row: only the columns the network needs.
+68: added_by stays empty: the band name never goes into the shared list. The admin shows an ID code in the book.
+72: The report: how many are shared and how many are kept back.
+73: Nothing to share: the band must check the categories, else it sends an empty list.
+77: After the list is written, keep copies of it.
+80: Function: copy the list and the corrections to My contacts, plus a dated copy.
+82: The dated copies go in a subfolder, so the main folder stays simple.
+83: Make both folders if they do not exist yet; exist_ok means "no error if they do".
+84: Two files matter for the long term: the shared list and the person's corrections.
+85: corrections.csv does not exist before the first save, so check first.
+87: The newest copy, always with the same name.
+88: The dated copy, e.g. "contacts 2026-12-18.csv". A new day never overwrites an old day.

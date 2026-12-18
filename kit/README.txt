@@ -31,6 +31,11 @@ FOUR STEPS
   4. In Nicotine+, share only contacts.csv with the user SUBNET and send it
      the message !submit.
 
+WHERE YOUR LIST STAYS
+  Documents/Subnet/My contacts. contacts.csv is the newest list, "old versions"
+  keeps a dated copy of each save, corrections.csv is your review work. A new
+  kit does not touch it. Time Machine keeps a copy if your Mac breaks.
+
 IF SOMETHING GOES WRONG
   Nothing is lost: your work stays in data/out/. Open HAVING_ISSUES.md, find
   the message, and double-click run.command again. Or just ask in the room

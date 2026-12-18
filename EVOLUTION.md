@@ -1003,3 +1003,16 @@ the moderator files and band.txt), "3 CODE" (a shortcut to the project). A "READ
 **Why:** The private emails and the public kit lived side by side in one project folder. A wrong click in
 Nicotine+ could share real people's data. Now the folder names say it.
 **Choices:** Shortcuts (symbolic links), not moved files, so the scripts keep their paths.
+
+## 2026-12-18 — Where the contacts stay, for years
+**What:** export.py copies the list and the corrections to `My contacts/`, plus a dated copy in
+`My contacts/old versions/` that is never overwritten. In a kit, run.command works in
+`Documents/Subnet` (shortcuts to the kit's scripts, model and logos), not inside the kit.
+The welcome page and the Desktop READ ME say where the list is and how to keep it (Time Machine).
+**Why:** The list was one file among 20 work files in data/out, inside the kit folder. Three risks:
+the kit folder is shared on Soulseek (private files would be shared), a new kit replaced the folder
+(hours of review lost), and a new run overwrote contacts.csv. Now the human work has one home that
+outlives the kit, and old versions stay.
+**Choices:** Plain CSV, because it will still open in 20 years. Copies, not a database. Documents,
+because people know it and Time Machine copies it. Symbolic links, so no script path changes.
+**Open:** the admin book (plugin, ~/Subnet admin) needs the same care when it runs for real.
