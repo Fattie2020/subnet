@@ -907,3 +907,22 @@ named in a public log of our inbox (GDPR, ethics). The old private repository ke
 so the public copy starts with a new history.
 **Choices:** keep all private; publish the old history (no: the names stay in old commits); new clean copy (chosen).
 **Open:** Check with the school that publishing before the exam is allowed. Keep both repositories in step.
+
+## 2026-12-18 — Fixes from an outside review
+
+**What:** Someone read the code and found gaps. We fixed the first three:
+1. **Do-not-list.** `!remove <email>` (moderators) puts one person on `do_not_list.txt`. `tree.py` leaves
+   them out every time it builds the book, so a band that shares them later cannot bring them back.
+2. **One person, one file.** Before, two bands that shared the same person made two map dots, and the last
+   band overwrote the file. Now `tree.py` keeps the first band's row and adds every band's code to the card.
+3. **Small fixes.** The review page now checks the Host line (protects against DNS rebinding). The free-mail
+   list has the scene's providers (riseup, posteo, disroot, autistici, tutanota and more). ARCHITECTURE.md
+   no longer recommends the 27B model and no longer shows band names in file names.
+**Why:** The README promised that "a moderator can remove any contact". Without the do-not-list, this promise
+was false. For GDPR, a person must be able to leave the book and stay out.
+**Choices:** When two bands give the same person in different categories, the first band (by name order) wins.
+Simple and predictable; a moderator can still fix it.
+**Open (from the review, not done yet):** plugin refuses to start if its share is not buddies-only; checksums
+for the kit; telling people that they are in the book; stale contacts (last email date); contacts only in cc
+are dropped; tested on one mailbox only; contacts may get too many emails (needs community rules, a theme
+for the ethics chapter).

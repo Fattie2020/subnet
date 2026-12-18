@@ -38,6 +38,7 @@ class Plugin(BasePlugin):
         tree.BOOK_FOLDER = os.path.join(ADMIN_FOLDER, "Subnet book")
         tree.CITIES_FILE = os.path.join(self.path, "cities.csv")
         tree.IDS_FILE = os.path.join(ADMIN_FOLDER, "member_ids.csv")
+        tree.DO_NOT_LIST_FILE = os.path.join(ADMIN_FOLDER, "do_not_list.txt")
         tree.book_map.LEAFLET_FOLDER = os.path.join(self.path, "leaflet")
         os.makedirs(tree.APPROVED_FOLDER, exist_ok=True)
         for event_name in ROOM_EVENTS:

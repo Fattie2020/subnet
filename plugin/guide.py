@@ -29,7 +29,7 @@ HELP = (f"How to share your list: "
         f"3) Nicotine+: main menu → Rescan Shares. "
         f"4) Send !submit to me. A moderator checks the list; I tell you when it is in the book. "
         f"Other commands: !remove (delete your list from the book), !help. "
-        f"Moderators: !pending, !approve <name>, !reject <name> <reason>, !remove <name>.")
+        f"Moderators: !pending, !approve <name>, !reject <name> <reason>, !remove <name>, !remove <email> (one person, for ever).")
 
 NO_NAME = "Write the band name after {command}, for example: {command} Big Band. Send !pending to see the names."
 

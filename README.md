@@ -108,7 +108,7 @@ Only members of the private room `SUBNET` can send a list or see the book. A mod
 - Each contact shows an ID code ("Shared by SN-4F7K"), not a band name. A booker cannot see which
   band shared their address. Only the admin keeps the list of names and codes, so a moderator can still
   remove a list or answer a removal request.
-- A member can remove their list at any time (`!remove`), and a moderator can remove any contact.
+- A member can remove their list at any time (`!remove`), and a moderator can remove any person for ever (`!remove <email>`).
 - The people in the book did not ask to be in it. Anyone can ask to be removed, and a moderator
   removes them from the book.
 - Email addresses are personal data (GDPR). Subnet shares them on the basis of "legitimate interest":

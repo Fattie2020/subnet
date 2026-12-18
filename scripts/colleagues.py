@@ -19,7 +19,10 @@ OUTPUT_FILE = "data/out/contacts_prepared.csv"
 FREE_MAIL = ["gmail.com", "googlemail.com", "hotmail.com", "hotmail.fr", "yahoo.com", "yahoo.fr", "outlook.com",
              "icloud.com", "me.com", "proton.me", "protonmail.com", "live.com", "gmx.de", "gmx.net", "web.de",
              "orange.fr", "free.fr", "wanadoo.fr", "laposte.net", "skynet.be", "telenet.be", "btinternet.com",
-             "bluewin.ch", "aol.com", "mail.ru", "seznam.cz", "libero.it"]
+             "bluewin.ch", "aol.com", "mail.ru", "seznam.cz", "libero.it",
+             "riseup.net", "posteo.de", "posteo.net", "disroot.org", "autistici.org", "inventati.org",
+             "tutanota.com", "tuta.io", "gmx.fr", "gmx.ch", "outlook.fr", "hotmail.co.uk", "yahoo.co.uk",
+             "live.fr", "msn.com", "ymail.com", "pm.me", "mailbox.org"]
 FILLED = ["city", "company"]
 
 

@@ -6,7 +6,8 @@ Out: an answer for the sender, True if the book changed (then the plugin rescans
      and messages for other people (the band, when a moderator approves, rejects or removes its list)
 
 Why: Soulseek has no buttons for us, but every member can send a private message.
-Bands: !help, !remove. Moderators also: !pending, !approve <band>, !reject <band> <reason>, !remove <band>.
+Bands: !help, !remove. Moderators also: !pending, !approve <band>, !reject <band> <reason>, !remove <band>,
+!remove <email> (one person, for ever: the address goes on the do-not-list).
 !submit is in __init__.py, because it needs Nicotine+ itself.
 A Soulseek name can have spaces ("Big Band"), so a band name is the rest of the line, not one word.
 """
@@ -42,6 +43,17 @@ def remove(band):
         return f"There is no list from {band}. Send !pending to see the waiting lists.", False
     tree.main()
     return f"The list from {band} is removed from the book.", True
+
+
+def block(email):
+    # Put one person on the do-not-list. tree.py leaves them out of every list, also future ones.
+    email = email.strip().lower()
+    if email in tree.read_do_not_list():
+        return f"{email} is already on the do-not-list.", False
+    with open(tree.DO_NOT_LIST_FILE, "a", encoding="utf-8") as file:
+        file.write(email + "\n")
+    tree.main()
+    return f"{email} is on the do-not-list and out of the book.", True
 
 
 def approve(band):
@@ -84,6 +96,9 @@ def moderator_command(command, rest):
         if band:
             messages.append((band, guide.REJECTED.format(reason=reason)))
         return answer, False, messages
+    if command == "!remove" and "@" in rest:
+        answer, changed = block(rest)
+        return answer, changed, messages
     if command == "!remove" and rest:
         answer, changed = remove(rest)
         if changed:

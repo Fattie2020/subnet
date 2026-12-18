@@ -37,15 +37,18 @@
 107: The page shows the report, so the band reads what went wrong.
 111: http.server needs a class: it calls do_GET and do_POST for each request. It is the only class in the project.
 112: Function: send an answer to the browser.
-118: GET: the browser asks for something. "/" is the page, "/data" is the table.
-126: POST: the browser sends the table back to save it.
-128: Security: only our own page may save. Another web site open in the same browser is refused (403).
-131: Read the sent table and save it first, also for "make my list".
-131: try: the page could send something that is not our table.
-132: Read the page's table (JSON) and save the corrections.
-133: These errors come from bad input. We catch them, so the server keeps running.
-134: Without an answer the page would wait for ever.
-135: Send the error as the report.
-136: return: stop here, do not save or export.
-145: The main steps: start the server, open the page, then wait for the browser.
-148: The port is taken: usually an older review window. Without this, the band sees a long Python error.
+126: GET: the browser asks for something. "/" is the page, "/data" is the table.
+136: POST: the browser sends the table back to save it.
+140: Security: only our own page may save. Another web site open in the same browser is refused (403).
+143: Read the sent table and save it first, also for "make my list".
+143: try: the page could send something that is not our table.
+144: Read the page's table (JSON) and save the corrections.
+145: These errors come from bad input. We catch them, so the server keeps running.
+146: Without an answer the page would wait for ever.
+147: Send the error as the report.
+148: return: stop here, do not save or export.
+157: The main steps: start the server, open the page, then wait for the browser.
+160: The port is taken: usually an older review window. Without this, the band sees a long Python error.
+118: Function: refuse a request whose Host line is not our own address.
+121: DNS rebinding: a bad web site points its own name at this computer. The Host line still shows that name.
+127: Checked first, before we send any contact.

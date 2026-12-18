@@ -3,6 +3,7 @@ tree.py — build the shared folder tree from all approved contact lists. Runs o
 
 In:  data/admin/approved/*.csv  (one contacts.csv per band, approved by a moderator)
      plugin/cities.csv           (city name as written -> city, country, continent)
+     data/admin/do_not_list.txt  (emails of people who asked to be left out, one per line)
 Out: data/admin/Subnet book/map.html (made by book_map.py from the same contacts)
      data/admin/Subnet book/<continent>/<country>/<city>/<category>/<company>/<name> · <job_title> · <email> .txt
 
@@ -10,6 +11,8 @@ Why: Soulseek search reads only folder and file names, not the text inside files
 So the path is the data: each level is a search word, and members can also open the folders.
 Each band is shown as a random ID code ("SN-4F7K"), never by name, so a booker does not see which band
 shared their address. Only the admin keeps the list of names and numbers (data/admin/member_ids.csv).
+A person on the do-not-list is never written, so a band that shares them again cannot bring them back.
+One person shared by several bands becomes one file that names every band.
 The tree is deleted and built again each time, so a removed or changed list leaves nothing behind.
 Only the standard library: the Nicotine+ plugin cannot load other libraries.
 Run: uv run --no-project python plugin/tree.py
@@ -26,6 +29,7 @@ APPROVED_FOLDER = "data/admin/approved"
 BOOK_FOLDER = "data/admin/Subnet book"
 CITIES_FILE = "plugin/cities.csv"
 IDS_FILE = "data/admin/member_ids.csv"  # private: Soulseek name -> ID code
+DO_NOT_LIST_FILE = "data/admin/do_not_list.txt"
 NO_CITY = "_no city"
 UNKNOWN_COUNTRY = "_unknown country"
 FORBIDDEN = '/\\:*?"<>|'
@@ -144,22 +148,49 @@ def id_for(band, ids):
     return ids[band]
 
 
-def main():
-    cities = read_cities()
-    ids = read_ids()
-    if os.path.exists(BOOK_FOLDER):
-        shutil.rmtree(BOOK_FOLDER)
-    entries = []  # (contact, its row of cities.csv), for the map
+def read_do_not_list():
+    # Small letters, so "Anna@X.ch" and "anna@x.ch" are the same person.
+    blocked = set()
+    if os.path.exists(DO_NOT_LIST_FILE):
+        with open(DO_NOT_LIST_FILE, encoding="utf-8") as file:
+            for line in file:
+                if line.strip():
+                    blocked.add(line.strip().lower())
+    return blocked
+
+
+def read_contacts(ids, blocked):
+    # All approved contacts, one per email. The first band's row is kept; later bands only add their code.
+    contacts = {}
     for list_name in sorted(os.listdir(APPROVED_FOLDER)):
         if not list_name.endswith(".csv"):
             continue
+        member = id_for(list_name.removesuffix(".csv"), ids)
         with open(os.path.join(APPROVED_FOLDER, list_name), newline="", encoding="utf-8-sig") as file:
-            member = id_for(list_name.removesuffix(".csv"), ids)
             for contact in csv.DictReader(file):
+                email = contact["email"].strip().lower()
+                if email in blocked:
+                    continue
+                if email in contacts:
+                    if member not in contacts[email]["added_by"].split(", "):
+                        contacts[email]["added_by"] += ", " + member
+                    continue
                 contact["added_by"] = member  # whatever the file says, the book shows only the code
-                write_contact(contact, cities)
-                entries.append((contact, place_for(contact, cities)))
-    print(f"Wrote {len(entries)} contact files to {BOOK_FOLDER}")
+                contacts[email] = contact
+    return contacts
+
+
+def main():
+    cities = read_cities()
+    ids = read_ids()
+    blocked = read_do_not_list()
+    if os.path.exists(BOOK_FOLDER):
+        shutil.rmtree(BOOK_FOLDER)
+    entries = []  # (contact, its row of cities.csv), for the map
+    for contact in read_contacts(ids, blocked).values():
+        write_contact(contact, cities)
+        entries.append((contact, place_for(contact, cities)))
+    print(f"Wrote {len(entries)} contact files to {BOOK_FOLDER} ({len(blocked)} on the do-not-list)")
     book_map.write_map(entries, BOOK_FOLDER)
 
 

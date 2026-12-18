@@ -14,29 +14,29 @@
 34: init: Nicotine+ calls this when the plugin starts.
 36: Point the scripts to the admin's folders instead of the project's.
 40: The list of ID codes lives in the admin folder, not in the folder where Nicotine+ started.
-41: The map library comes from the plugin folder (self.path), so it is found from anywhere.
-46: Dictionaries: band name -> the number of its timer, so we can stop the timer when the answer comes.
-48: Two programs that answer each other could talk forever; one welcome per person stops that.
-50: disable: stop listening when the plugin is switched off.
-55: A short name for "send a private message"; show_ui=False: no chat window opens on the admin.
-58: Called on a room change. Sync the buddies, and log who lost trust.
-63: !submit: ask for the band's file list, start the 2-minute timer, and tell the band.
-65: events.schedule(seconds, function, arguments) calls the function later. Nicotine+ runs it in its main thread (checked in events.py).
-69: The timer ran out. pop() removes the band; if it was still there, no list came: tell the band why.
-73: The same for the download.
-77: A file list arrived. Only for bands that sent !submit.
-82: The list came: stop the timer, so the band gets no wrong warning.
-83: Collect every file named contacts.csv, in public and buddy-only folders.
-88: None, two or more, or exactly one: each case gets its own answer.
-94: Exactly one: download it, start the 10-minute timer, and tell the band.
-98: A band's "upload" is a finished download for the admin. Only files we asked for are checked.
-103: Check the file and, if good, put it in pending/.
-107: Good: tell the band and every moderator, with the number of contacts.
-112: Called on every private message. The order of the checks matters.
-114: Plain text: the welcome, once per person.
-118: Just after login the room is unknown; we say "wait" instead of "you are not a member".
-120: Not a member: how to join.
-122: !submit needs Nicotine+ itself, so it is here, not in commands.py.
-127: Every other command: commands.py decides; we send the answers.
-130: Messages for other people, e.g. "your list is in the book" for the band.
-134: The book changed: rescan, so search and browse show the new files.
+42: The map library comes from the plugin folder (self.path), so it is found from anywhere.
+47: Dictionaries: band name -> the number of its timer, so we can stop the timer when the answer comes.
+49: Two programs that answer each other could talk forever; one welcome per person stops that.
+51: disable: stop listening when the plugin is switched off.
+56: A short name for "send a private message"; show_ui=False: no chat window opens on the admin.
+59: Called on a room change. Sync the buddies, and log who lost trust.
+64: !submit: ask for the band's file list, start the 2-minute timer, and tell the band.
+66: events.schedule(seconds, function, arguments) calls the function later. Nicotine+ runs it in its main thread (checked in events.py).
+70: The timer ran out. pop() removes the band; if it was still there, no list came: tell the band why.
+74: The same for the download.
+78: A file list arrived. Only for bands that sent !submit.
+83: The list came: stop the timer, so the band gets no wrong warning.
+84: Collect every file named contacts.csv, in public and buddy-only folders.
+89: None, two or more, or exactly one: each case gets its own answer.
+95: Exactly one: download it, start the 10-minute timer, and tell the band.
+99: A band's "upload" is a finished download for the admin. Only files we asked for are checked.
+104: Check the file and, if good, put it in pending/.
+108: Good: tell the band and every moderator, with the number of contacts.
+113: Called on every private message. The order of the checks matters.
+115: Plain text: the welcome, once per person.
+119: Just after login the room is unknown; we say "wait" instead of "you are not a member".
+121: Not a member: how to join.
+123: !submit needs Nicotine+ itself, so it is here, not in commands.py.
+128: Every other command: commands.py decides; we send the answers.
+131: Messages for other people, e.g. "your list is in the book" for the band.
+135: The book changed: rescan, so search and browse show the new files.

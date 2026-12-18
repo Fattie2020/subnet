@@ -78,3 +78,6 @@ Technical words in this project, in plain English. Add a word when it first appe
 - **try / except**: Python tries a block; if a named error happens, it runs the except block and does not stop.
 - **End-to-end test**: run every step in order, from the first input to the last output, as a user would.
 - **Edge case**: an input at the border of what we expect (empty, very long, broken), where code often fails.
+- **Do-not-list**: a file of emails that the book never shows, also when a band shares them again.
+- **DNS rebinding**: a trick where a web site points its own name at your computer, to read a local page.
+- **Host header**: the line in a web request that names the site the browser thinks it talks to.

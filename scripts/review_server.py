@@ -115,7 +115,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body.encode("utf-8"))
 
+    def wrong_host(self):
+        # A web site can point its own name at 127.0.0.1 ("DNS rebinding"). The browser then sends
+        # that name in the Host line, so we answer only to our own address.
+        if self.headers.get("Host") != f"{ADDRESS}:{PORT}":
+            self.send_error(403)
+            return True
+        return False
+
     def do_GET(self):
+        if self.wrong_host():
+            return
         if self.path == "/":
             self.send(open(PAGE_FILE, encoding="utf-8").read(), "text/html; charset=utf-8")
         elif self.path == "/data":
@@ -124,6 +134,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
+        if self.wrong_host():
+            return
         # Another web site open in the same browser must not be able to write our files.
         if self.headers.get("Origin") != f"http://{ADDRESS}:{PORT}":
             self.send_error(403)

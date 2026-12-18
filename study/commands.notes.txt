@@ -2,25 +2,29 @@
 
 1: The opening block: what goes in, what comes out, and why.
 8: Private messages are our "buttons".
-11: "Big Band" is one name. If we took only the first word, "!approve Big Band" would look for "Big".
-14: os: files and folders.
-16: Reuse the folders of check.py and tree.py, and the texts of guide.py, so all parts agree.
-21: Function: the path of a band's list in a folder.
-22: Remove "/" and "\" from a name, so "../x" cannot reach another folder.
-26: Function: the names of the lists that wait for a moderator, without ".csv".
-34: Function: delete a band's lists (pending and approved) and build the book again.
-41: Nothing found: the answer says how to see the right names.
-47: Function: a moderator approves a waiting list.
-52: os.replace moves the file from pending/ to approved/.
-57: Function: a moderator refuses a list. The reason comes after the band name.
-60: Find the waiting name at the start of the line; the rest of the line is the reason.
-69: Function: the moderator commands. It also returns messages for the band.
-71: A list of (name, text): who else gets a message.
-92: A moderator command without a band name.
-93: Answer with the right form of the command, not "I do not know the command".
-97: Function: read a "!" message and do the command.
-98: lower(): "!Approve" and "!approve" are the same command.
-99: The rest of the line: a band name (it can have spaces) and maybe a reason.
-102: Every band may remove its own list (no band name: always the sender's own).
-105: Only moderators get the moderator commands.
-107: Anything else: say which word was not understood.
+12: "Big Band" is one name. If we took only the first word, "!approve Big Band" would look for "Big".
+15: os: files and folders.
+17: Reuse the folders of check.py and tree.py, and the texts of guide.py, so all parts agree.
+22: Function: the path of a band's list in a folder.
+23: Remove "/" and "\" from a name, so "../x" cannot reach another folder.
+27: Function: the names of the lists that wait for a moderator, without ".csv".
+35: Function: delete a band's lists (pending and approved) and build the book again.
+42: Nothing found: the answer says how to see the right names.
+59: Function: a moderator approves a waiting list.
+64: os.replace moves the file from pending/ to approved/.
+69: Function: a moderator refuses a list. The reason comes after the band name.
+72: Find the waiting name at the start of the line; the rest of the line is the reason.
+81: Function: the moderator commands. It also returns messages for the band.
+83: A list of (name, text): who else gets a message.
+107: A moderator command without a band name.
+108: Answer with the right form of the command, not "I do not know the command".
+112: Function: read a "!" message and do the command.
+113: lower(): "!Approve" and "!approve" are the same command.
+114: The rest of the line: a band name (it can have spaces) and maybe a reason.
+117: Every band may remove its own list (no band name: always the sender's own).
+120: Only moderators get the moderator commands.
+122: Anything else: say which word was not understood.
+48: Function: put one email on the do-not-list, then build the book again.
+50: Small letters, like tree.py, so the two always agree.
+53: "a" means append: add a line at the end, keep the old lines.
+99: An @ means an email, not a band name: remove one person for ever.

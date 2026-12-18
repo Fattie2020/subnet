@@ -19,7 +19,7 @@ browse and search, the same way they find music. Non-members cannot see the fold
  extract → filter → bodies → classify → export │  received/<band>/contacts.csv           │
                                  contacts.csv ─┼─► upload ─► plugin checks, builds:      │
                                                │  Subnet book/Europe/France/Lyon/venue/  │
-                                               │    Club Example - booking club.example [bandA]│
+                                               │    Club Example · club.example · SN-4F7K  │
                                                └───────────────▲─────────────────────────┘
                                                                │ browse folders or room search
                                                         member bands (room members)
@@ -45,7 +45,8 @@ Each script does one job and writes its result to `data/out/`, so you can look b
 
 **AI model:** runs on the band's computer, so no email text leaves it. Outlines forces a fixed answer
 form. The model may say "unknown", and must not guess. Model size depends on the laptop:
-16 GB of memory → Qwen3.8-27B; less → Gemma 4 E4B (about 4 GB). See the comparison in `EVOLUTION.md`.
+every band uses Gemma 4 E4B (about 4 GB), so it runs on any Apple-silicon Mac. The larger models we tested
+are in `EVOLUTION.md`.
 
 **A person checks before sharing.** On the review page the band corrects any cell, then reads `contacts.csv` before it shares.
 The machine suggests; the band decides.
@@ -56,7 +57,7 @@ Only **work contacts**: musician, venue, festival, label, agent, promoter, studi
 Never `friend`, `spam`, `unknown` or a blank category.
 
 `contacts.csv` columns: `name, job_title, company, email, category, city, added_by, date_added`.
-`added_by` shows which band gave each contact: the network is honest about who contributed what.
+`added_by` becomes the band's SN code in the book: members see that bands give, not which band gave what.
 
 ## Part 3 — The admin (Soulseek)
 
@@ -100,23 +101,27 @@ Subnet book/
     France/
       Lyon/
         venue/
-          Club Example - booking club.example [bandA].txt      ← the file holds the full row
+          Club Example/Ann Lee · booker · ann@club.example .txt   ← the file holds the full card
         festival/
-          Fest Example - prog fest.example [bandB].txt
+          Fest Example/Bo Kim · bo@fest.example .txt
     Switzerland/
-      Bern/venue/Hall Example - info hall.example [bandA].txt
+      Bern/venue/Hall Example/Info · info@hall.example .txt
   _no city/
     label/…
 ```
 
 - **Browse:** open Europe → France → Lyon → venue. The file name already shows the contact.
-- **Search:** each level is a word: `lyon venue`, `france label`, `europe festival`, or a band name.
+- **Search:** each level is a word: `lyon venue`, `france label`, `europe festival`, or an email address.
 - **Country and continent** come from a city list in the plugin (`Lyon → France → Europe`): exact, no
   guessing by the model. A city not in the list goes to `_unknown country/`, and a moderator adds it.
 - **Clean names:** no `/` in names; long names are cut, so the path stays under about 200 characters
   (Windows and some clients refuse longer paths). Search reads `@` and `.` as spaces, so the file name
   shows `booking club.example`; the full address is inside the file.
-- **`[bandA]`** in every name shows who added the contact.
+- **Who shared it:** the card inside the file says "Shared by SN-4F7K", a random code per band, never the band
+  name. One person shared by several bands is one file that lists every code. Only the admin's
+  `member_ids.csv` links codes to bands.
+- **Do-not-list:** `!remove <email>` puts a person on `do_not_list.txt`; `tree.py` leaves them out of every
+  list, also lists sent later.
 
 **Notes on a contact (planned):** Soulseek cannot change a file on another computer. So a band
 downloads a contact's `.txt` file, writes new lines under `notes:`, and uploads it back to the admin.
@@ -177,7 +182,7 @@ The practical reasons for Soulseek are in Part 3. This is the political reason, 
 **Mauss: why people share at all.**
 - Marx explains why not a website. He does not explain why a band gives its list away. Mauss does: on
   Soulseek, sharing makes obligations and status, not payment. "Give a list, get the book" is a gift
-  exchange. The `added_by` name on each contact is the giver's name on the gift.
+  exchange. The SN code on each contact marks the gift, but hides the giver: a booker should not know which band shared them.
 
 **Weak points (say these in the exam).**
 - Soulseek is not pure: one person runs its central server. The admin also runs on one computer. This
@@ -218,7 +223,7 @@ The practical reasons for Soulseek are in Part 3. This is the political reason, 
 | A moderator approves every shared list | One bad list harms all members and the people in it. |
 | Only work contacts | Work addresses are published to be found by bands (GDPR legitimate interest). Private people are never shared. |
 | Only room members can see the book | Non-members cannot browse or search it. (A member can still copy all of it; the old "5 answers" limit is gone. Trust between members replaces it.) |
-| `[band]` in every file name | Everyone sees who added each contact. |
+| `SN-` code on every card | Members see that a contact was shared, not which band shared it. |
 | Remove on request | One line in `contact_book.csv`. The admin is the one place to delete; tell members to delete local copies. |
 | Email text never leaves the band's computer | The AI model is local. |
 | Tell every person in the book | GDPR Article 14: the data did not come from them, so they must be told within one month. When a contact first enters the book, the admin sends one short email: "you are in Subnet, a contact book shared by DIY bands, labels and venues; run by [controller]; reply STOP to be removed". |

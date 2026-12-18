@@ -33,5 +33,5 @@ A program on one computer in the Soulseek network. It holds the combined book.
 
 ## Questions to expect
 - *Why not a website?* No server to pay for or to secure; Soulseek already has rooms, buddies and sharing.
-- *Who can remove a contact?* The band that added it (`!remove`) and the moderators (`!remove <band>`).
+- *Who can remove a contact?* The band that added it (`!remove`) and the moderators (`!remove <band>` for a list, `!remove <email>` for one person, for ever).
 - *What if the AI is wrong?* The band corrects it on the review page, and a moderator checks before it is shared.
