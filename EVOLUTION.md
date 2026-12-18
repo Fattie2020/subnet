@@ -926,3 +926,12 @@ Simple and predictable; a moderator can still fix it.
 for the kit; telling people that they are in the book; stale contacts (last email date); contacts only in cc
 are dropped; tested on one mailbox only; contacts may get too many emails (needs community rules, a theme
 for the ethics chapter).
+
+## 2026-12-18 — Simplify pass on the review fixes
+
+**What:** Four review agents read the new code (reuse, simplification, efficiency, altitude). We changed:
+`read_contacts` in tree.py is less deep (if/elif instead of two `continue`); `read_do_not_list` cleans each line
+once; `!remove` first checks for a band list with that name, because a Soulseek name may contain "@".
+**Why:** Shorter code is easier to defend in the exam; the "@" case would have put a band on the do-not-list.
+**Skipped:** a data file for the free-mail list (a list in code is fine at this size); a shared email-cleaning
+helper (one line, used twice); empty emails in the merge (check.py already refuses them).

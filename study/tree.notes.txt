@@ -58,13 +58,12 @@
 133: Run main() only when the file is started directly, not when the plugin imports it.
 32: The do-not-list: emails of people who asked to be left out. Private, on the admin's computer.
 151: Function: read the do-not-list into a set. A set answers "is this email in it?" fast.
-158: Small letters and no spaces, so the same address always matches.
-162: Function: read every approved list and keep one row per email.
-168: The band's random code, made once per list file.
-171: The email is the key: one person, one file, even if many bands shared them.
-172: A person on the do-not-list is skipped. A band cannot bring them back by sharing them again.
-174: Seen before: do not write a second file, only add this band's code to the first one.
-175: Split on ", " so each code is compared whole, and a band is not added twice.
-178: The first band's row stays. Its category and city decide the folder.
+163: Function: read every approved list and keep one row per email.
+169: The band's random code, made once per list file.
+172: The email is the key: one person, one file, even if many bands shared them.
+173: A person on the do-not-list is skipped. A band cannot bring them back by sharing them again.
 183: Main: read cities, codes and the do-not-list; delete the old book; write each contact; make the map.
 190: .values() gives the contacts without the email keys.
+157: Small letters and no spaces, so the same address always matches.
+175: First time we see this email: keep this band's row. Its category and city decide the folder.
+178: Seen before: no second file, only add this band's code. Codes all have the same length, so "in" cannot match part of another code.

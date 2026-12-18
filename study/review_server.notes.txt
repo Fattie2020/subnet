@@ -52,3 +52,4 @@
 118: Function: refuse a request whose Host line is not our own address.
 121: DNS rebinding: a bad web site points its own name at this computer. The Host line still shows that name.
 127: Checked first, before we send any contact.
+121: Only "127.0.0.1:8765" passes. "localhost:8765" is refused too, so open the page with the address that run.command opens.

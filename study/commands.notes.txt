@@ -16,15 +16,16 @@
 72: Find the waiting name at the start of the line; the rest of the line is the reason.
 81: Function: the moderator commands. It also returns messages for the band.
 83: A list of (name, text): who else gets a message.
-107: A moderator command without a band name.
-108: Answer with the right form of the command, not "I do not know the command".
-112: Function: read a "!" message and do the command.
-113: lower(): "!Approve" and "!approve" are the same command.
-114: The rest of the line: a band name (it can have spaces) and maybe a reason.
-117: Every band may remove its own list (no band name: always the sender's own).
-120: Only moderators get the moderator commands.
-122: Anything else: say which word was not understood.
+108: A moderator command without a band name.
+109: Answer with the right form of the command, not "I do not know the command".
+113: Function: read a "!" message and do the command.
+114: lower(): "!Approve" and "!approve" are the same command.
+115: The rest of the line: a band name (it can have spaces) and maybe a reason.
+118: Every band may remove its own list (no band name: always the sender's own).
+121: Only moderators get the moderator commands.
+123: Anything else: say which word was not understood.
 48: Function: put one email on the do-not-list, then build the book again.
 50: Small letters, like tree.py, so the two always agree.
 53: "a" means append: add a line at the end, keep the old lines.
-99: An @ means an email, not a band name: remove one person for ever.
+99: Comment: a band name wins over an address, because a Soulseek name may contain "@".
+100: An @ and no list with that name: it is an email, so remove one person for ever.

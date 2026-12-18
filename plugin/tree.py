@@ -154,8 +154,9 @@ def read_do_not_list():
     if os.path.exists(DO_NOT_LIST_FILE):
         with open(DO_NOT_LIST_FILE, encoding="utf-8") as file:
             for line in file:
-                if line.strip():
-                    blocked.add(line.strip().lower())
+                email = line.strip().lower()
+                if email:
+                    blocked.add(email)
     return blocked
 
 
@@ -171,12 +172,11 @@ def read_contacts(ids, blocked):
                 email = contact["email"].strip().lower()
                 if email in blocked:
                     continue
-                if email in contacts:
-                    if member not in contacts[email]["added_by"].split(", "):
-                        contacts[email]["added_by"] += ", " + member
-                    continue
-                contact["added_by"] = member  # whatever the file says, the book shows only the code
-                contacts[email] = contact
+                if email not in contacts:
+                    contact["added_by"] = member  # whatever the file says, the book shows only the code
+                    contacts[email] = contact
+                elif member not in contacts[email]["added_by"]:  # codes have one length: no false match
+                    contacts[email]["added_by"] += ", " + member
     return contacts
 
 

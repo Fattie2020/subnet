@@ -96,7 +96,8 @@ def moderator_command(command, rest):
         if band:
             messages.append((band, guide.REJECTED.format(reason=reason)))
         return answer, False, messages
-    if command == "!remove" and "@" in rest:
+    # A band's list first: a Soulseek name may contain "@". Else an address means one person.
+    if command == "!remove" and "@" in rest and not os.path.exists(list_file(tree.APPROVED_FOLDER, rest)):
         answer, changed = block(rest)
         return answer, changed, messages
     if command == "!remove" and rest:
