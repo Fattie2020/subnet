@@ -140,6 +140,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Origin") != f"http://{ADDRESS}:{PORT}":
             self.send_error(403)
             return
+        if self.path not in ["/save", "/export"]:
+            self.send_error(404)
+            return
         try:
             report = save(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         except (ValueError, TypeError, KeyError, AttributeError) as error:
@@ -148,10 +151,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/save":
             self.send(json.dumps({"report": report}), "application/json")
-        elif self.path == "/export":
-            self.send(json.dumps(make_list()), "application/json")
         else:
-            self.send_error(404)
+            self.send(json.dumps(make_list()), "application/json")
 
 
 def main():

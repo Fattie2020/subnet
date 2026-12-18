@@ -7,7 +7,7 @@
 13: csv: the standard library tool to read and write tables.
 14: random: the standard library tool for random choices.
 18: 30 is small enough to label in one hour, big enough to see if the AI is often wrong.
-22: One list of categories for the person and the AI, so the answers can be compared.
+22: One list of categories for the person and the AI, so the answers can be compared. The same as in classify.py.
 27: Set the seed before the choice, or the choice changes each run.
 28: random.sample picks 30 different rows; no contact is picked twice.
 30: The empty columns at the end (category, city, is_person, note) are for the person to fill in.

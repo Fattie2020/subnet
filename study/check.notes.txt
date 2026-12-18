@@ -27,19 +27,20 @@
 54: The file is not UTF-8 text: often a spreadsheet saved it. The band hears the likely cause.
 56: An empty list or a very long list is refused; the answer says how many contacts it has.
 57: Row numbers start at 2, because row 1 of the file is the column names.
-58: Add the problems of this row.
-61: The same address twice: refused (small letters, so Info@ = info@).
-61: is not None: a short row has no email; skip the twice-check for it.
-63: str(): turns a missing email (None) into text, so .lower() does not fail.
-64: Return at most MAX_PROBLEMS problems.
-67: Function: the number of contacts, for the messages to the band and the moderators.
-72: Function: check the file and, if it is good, put it in pending/. The plugin calls this.
-74: Check first; with problems, stop and return them.
-77: The band's Soulseek name becomes a file name: remove "/" and "\" so it cannot point to another folder.
-78: Make the pending folder if it does not exist.
-80: Copy the list; a new upload from the same band replaces its old one.
-81: An empty list of problems = accepted.
-84: The main function, for a test in the terminal.
-85: The file and the band name are typed after the script name.
-86: Problems: print them. The plugin sends them to the band in a private message.
-94: Run main() only when the file is started directly, not when the plugin imports it.
+58: A set: checking 'in seen' is fast, even with 5,000 rows.
+60: The problems of this row.
+62: A broken row may have no email, so we skip the twice-check for it.
+64: The same address twice: refused (small letters, so Info@ = info@).
+67: Return at most MAX_PROBLEMS problems.
+70: Function: the number of contacts, for the messages to the band and the moderators.
+75: Function: the path of a band's list in a folder. commands.py uses it too, so the rule is in one place.
+76: Remove "/" and "\" from a name, so "../x" cannot reach another folder.
+80: Function: check the file and, if it is good, put it in pending/. The plugin calls this.
+82: Check first; with problems, stop and return them.
+85: Make the pending folder if it does not exist.
+87: Copy the list; a new upload from the same band replaces its old one.
+88: An empty list of problems = accepted.
+91: The main function, for a test in the terminal.
+92: The file and the band name are typed after the script name.
+93: Problems: print them. The plugin sends them to the band in a private message.
+101: Run main() only when the file is started directly, not when the plugin imports it.

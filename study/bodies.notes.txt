@@ -37,26 +37,25 @@
 65: An empty dictionary: one entry for each contact.
 67: For each contact: subject lines, texts they wrote, and texts they only received.
 69: Go through every email of the export. The path is in band.txt.
-70: The sender's address, in lower case.
-71: All people in From, To and Cc.
+70: All people in From, To and Cc.
+71: The sender: the From address is the first in the list.
 72: The subject line ("" if there is none).
-73: The text of this email, from function 2.
+73: None = not read yet. Reading the text is the slow part, so we read it only when a contact needs it.
 74: Loop over the people in this email.
 75: Lower case, so Anna@X.ch and anna@x.ch are the same.
 76: Not a kept contact...
 77: ...continue = go to the next file.
 77: ...skip.
 79: Add the subject, if we have fewer than 15 and it is not already there.
-81: The contact wrote this email: their own words, the most useful...
-81: Why the limit: we keep only MAX_TEXTS texts in the end, so we stop collecting after that.
-82: The contact wrote this email, and we have fewer than MAX_TEXTS of their own texts.
-83: ...save it as an own text, cut to 1,500 characters.
-84: The contact only received it...
-84: Somebody else wrote it to the contact. A separate count, so their own texts still come first.
-85: ...save it as an other text.
-87: Why: own words tell most about who the contact is.
-89: Own texts first, then other texts; keep the first 3. pop() takes the list out of the dictionary.
-91: Save everything as JSON. ensure_ascii=False keeps é and ü readable.
-93: Count the contacts with no text at all...
-97: ...and print a short report.
-100: Run the main function.
+81: Own text (the contact wrote it) or other text (they only received it): two lists, so own texts come first.
+82: The contact wrote this email: their own words, the most useful...
+82: Why the limit: we keep only MAX_TEXTS texts in the end, so we stop collecting after that.
+83: This list still has room...
+85: ...read the text now, at most once per email.
+87: Save it, cut to 1,500 characters.
+89: Why: own words tell most about who the contact is.
+91: Own texts first, then other texts; keep the first 3. pop() takes the list out of the dictionary.
+93: Save everything as JSON. ensure_ascii=False keeps é and ü readable.
+95: Count the contacts with no text at all...
+99: ...and print a short report.
+102: Run the main function.

@@ -55,12 +55,15 @@ def check_list(path):
     if len(rows) == 0 or len(rows) > MAX_ROWS:
         return [f"the list has {len(rows)} contacts; it must have 1 to {MAX_ROWS}"]
     problems = []
-    seen = []
+    seen = set()
     for number, row in enumerate(rows, start=2):
-        problems = problems + check_row(number, row)
-        if row["email"] is not None and row["email"].lower() in seen:
+        row_problems = check_row(number, row)
+        problems.extend(row_problems)
+        if row_problems:
+            continue  # a broken row may have no email: do not check it for doubles
+        if row["email"].lower() in seen:
             problems.append(f"row {number}: {row['email']} is in the list twice")
-        seen.append(str(row["email"]).lower())
+        seen.add(row["email"].lower())
     return problems[:MAX_PROBLEMS]
 
 
@@ -69,15 +72,19 @@ def count_rows(path):
         return len(list(csv.DictReader(file)))
 
 
+def list_file(folder, band):
+    band = band.replace("/", "_").replace("\\", "_")  # a name must not make a path
+    return os.path.join(folder, band + ".csv")
+
+
 def accept(path, band):
     # Check the file; if it is good, copy it to pending/. Return the problems (empty = accepted).
     problems = check_list(path)
     if len(problems) > 0:
         return problems
-    band = band.replace("/", "_").replace("\\", "_")  # a name must not make a path
     os.makedirs(PENDING_FOLDER, exist_ok=True)
     # The band's Soulseek name is the file name: a new upload replaces its old one.
-    shutil.copy(path, os.path.join(PENDING_FOLDER, band + ".csv"))
+    shutil.copy(path, list_file(PENDING_FOLDER, band))
     return []
 
 

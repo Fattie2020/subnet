@@ -36,25 +36,26 @@
 53: The main function: the plan of the whole script.
 54: An empty dictionary for all contacts. Key = email address.
 55: Read all emails first, then go through them one by one.
-56: Each email gives four values; the loop unpacks them into four names.
-57: THE KEY DECISION of the script. Who is the contact in this email?
-58: New: other people on an email to the band (To or CC) are kept, but marked as "cc".
-59: sender[1] = the address part. If the band sent the email...
-60: ...every recipient is a contact. The band wrote to them.
-61: ...add each one, counted as "emails_to_them".
-62: If someone else sent it...
-63: ...the sender is a direct contact. False = not a group email; newsletter = from the headers.
-64: True if the email went to 5 or more people (see GROUP_SIZE at the top).
-65: Every other person on that email...
-66: ...is added with the counter "emails_cc".
-68: No contacts: almost always the wrong file or folder. Without this check, Python fails at rows[0].
-70: Count the emails that the band sent itself.
-74: No sent email: a wrong address in settings, or the export has no Sent folder. A warning, not a stop.
-77: Sort the contacts: the most emails first. "lambda" = a tiny function for the sort order.
-78: Open the output file for writing ("w"). "with" closes the file when the block ends.
-78: encoding="utf-8": write names with accents (Zoë, Müller) the same way on every computer.
-79: A tool that writes dictionaries as rows. The column names come from the first row.
-80: Write the first line with the column names.
-81: Write all the rows.
-82: Print a short report in the terminal. f"..." puts values into the text.
-85: Run the main function. Without this line, nothing happens.
+56: A counter for the emails the band sent itself.
+57: Each email gives four values; the loop unpacks them into four names.
+58: THE KEY DECISION of the script. Who is the contact in this email?
+59: New: other people on an email to the band (To or CC) are kept, but marked as "cc".
+60: sender[1] = the address part. If the band sent the email...
+61: Count it here, in the same loop: no second pass over all emails.
+62: ...every recipient is a contact. The band wrote to them.
+63: ...add each one, counted as "emails_to_them".
+64: If someone else sent it...
+65: ...the sender is a direct contact. False = not a group email; newsletter = from the headers.
+66: True if the email went to 5 or more people (see GROUP_SIZE at the top).
+67: Every other person on that email...
+68: ...is added with the counter "emails_cc".
+70: No contacts: almost always the wrong file or folder. Without this check, Python fails at rows[0].
+72: No sent email: a wrong address in settings, or the export has no Sent folder. A warning, not a stop.
+75: Sort the contacts: the most emails first. "lambda" = a tiny function for the sort order.
+76: Open the output file for writing ("w"). "with" closes the file when the block ends.
+76: encoding="utf-8": write names with accents (Zoë, Müller) the same way on every computer.
+77: A tool that writes dictionaries as rows. The column names come from the first row.
+78: Write the first line with the column names.
+79: Write all the rows.
+80: Print a short report in the terminal. f"..." puts values into the text.
+83: Run the main function. Without this line, nothing happens.

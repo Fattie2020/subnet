@@ -53,10 +53,12 @@ def add_person(contacts, name, address, date, direction, group_email=False, news
 def main():
     contacts = {}
     emails = read_all(BAND["mail"])
+    sent = 0  # emails the band sent itself
     for sender, recipients, date, newsletter in emails:
         # If the band sent it, the recipients are contacts. If not, the sender is,
         # and the other people on the email are marked as "cc".
         if sender[1].lower() == BAND_ADDRESS:
+            sent += 1
             for name, address in recipients:
                 add_person(contacts, name, address, date, "emails_to_them")
         else:
@@ -67,10 +69,6 @@ def main():
 
     if len(contacts) == 0:
         sys.exit(f"No contacts found in {BAND['mail']}. Is this the right mail export? Run settings again to choose another.")
-    sent = 0
-    for sender, recipients, date, newsletter in emails:
-        if sender[1].lower() == BAND_ADDRESS:
-            sent += 1
     if sent == 0:
         # Without the band's own sent emails, we miss the people the band wrote to.
         print(f"Warning: no email in the export was sent from {BAND_ADDRESS}. Is the address right? Is the Sent folder in the export?")

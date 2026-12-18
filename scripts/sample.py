@@ -19,7 +19,7 @@ HOW_MANY = 30
 SEED = 2026
 
 # Categories we allow. The same list goes into the AI prompt later.
-CATEGORIES = "musician, venue, festival, label, agent, press, friend, service, spam, other"
+CATEGORIES = "musician, venue, festival, label, agent, promoter, studio, press, friend, service, spam, unknown"
 
 with open(INPUT_FILE, newline="", encoding="utf-8") as file:
     contacts = list(csv.DictReader(file))

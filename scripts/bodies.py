@@ -67,10 +67,10 @@ def main():
         bodies[address] = {"subjects": [], "own_texts": [], "other_texts": []}
 
     for message in read_messages(read_band()["mail"]):
-        sender = getaddresses([str(message["From"] or "")])[0][1].lower()
         people = getaddresses([str(message["From"] or ""), str(message["To"] or ""), str(message["Cc"] or "")])
+        sender = people[0][1].lower()  # the From address comes first
         subject = str(message["Subject"] or "")
-        text = body_text(message)
+        text = None  # read the body only when a kept contact is on this email: most emails are skipped
         for person_name, address in people:
             address = address.lower()
             if address not in bodies:
@@ -78,11 +78,13 @@ def main():
             contact = bodies[address]
             if len(contact["subjects"]) < MAX_SUBJECTS and subject not in contact["subjects"]:
                 contact["subjects"].append(subject)
+            texts = contact["own_texts"] if address == sender else contact["other_texts"]
             # We use only the first MAX_TEXTS of each list, so we do not keep more (a big mailbox fills the memory).
-            if text and address == sender and len(contact["own_texts"]) < MAX_TEXTS:
-                contact["own_texts"].append(text[:MAX_CHARS])
-            elif text and address != sender and len(contact["other_texts"]) < MAX_TEXTS:
-                contact["other_texts"].append(text[:MAX_CHARS])
+            if len(texts) < MAX_TEXTS:
+                if text is None:
+                    text = body_text(message)
+                if text:
+                    texts.append(text[:MAX_CHARS])
 
     # Keep the contact's own emails first, then fill up with emails they only received.
     for contact in bodies.values():

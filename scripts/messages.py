@@ -9,11 +9,10 @@ without unpacking, so 100 GB of mail needs no extra disk space.
 
 Why: bands use different mail programs. Both formats hold the same standard emails,
 so after this step the other scripts do not need to know which one it was.
-Python's standard library reads both (email and mailbox), so no extra library is needed.
+Python's standard library reads both (the email module), so no extra library is needed.
 """
 
 import json
-import mailbox
 import os
 import tarfile
 import zipfile
@@ -24,11 +23,12 @@ from email.utils import getaddresses, parsedate_to_datetime
 
 # Standard header lines (RFC 2369) that mailing programs add to newsletters and mailing lists.
 NEWSLETTER_MARKERS = ["list-unsubscribe:", "list-id:", "precedence: bulk", "precedence: list"]
+ARCHIVE_ENDINGS = (".zip", ".tgz", ".tar.gz")
 
 
-def parse(file):
-    # Read one email with the modern rules, so headers and text come out as plain strings.
-    return BytesParser(policy=policy.default).parse(file)
+def parse(data):
+    # Read one email (its bytes) with the modern rules, so headers and text come out as plain strings.
+    return BytesParser(policy=policy.default).parsebytes(data)
 
 
 def read_mbox_stream(file):
@@ -38,12 +38,12 @@ def read_mbox_stream(file):
     for line in file:
         if line.startswith(b"From "):
             if lines:
-                yield BytesParser(policy=policy.default).parsebytes(b"".join(lines))
+                yield parse(b"".join(lines))
             lines = []
         else:
             lines.append(line)
     if lines:
-        yield BytesParser(policy=policy.default).parsebytes(b"".join(lines))
+        yield parse(b"".join(lines))
 
 
 def read_archives(folder):
@@ -58,8 +58,8 @@ def read_archives(folder):
                     if member.endswith(".mbox"):
                         yield from read_mbox_stream(archive.open(member))
                     elif member.endswith(".eml"):
-                        yield BytesParser(policy=policy.default).parsebytes(archive.open(member).read())
-        elif name.endswith(".tgz") or name.endswith(".tar.gz"):
+                        yield parse(archive.open(member).read())
+        elif name.endswith(ARCHIVE_ENDINGS):
             with tarfile.open(path, "r|gz") as archive:  # "|" = read as a stream, front to back
                 for member in archive:
                     if os.path.basename(member.name).startswith("._"):
@@ -67,30 +67,34 @@ def read_archives(folder):
                     if member.name.endswith(".mbox"):
                         yield from read_mbox_stream(archive.extractfile(member))
                     elif member.name.endswith(".eml"):
-                        yield BytesParser(policy=policy.default).parsebytes(archive.extractfile(member).read())
+                        yield parse(archive.extractfile(member).read())
 
 
 def has_archives(folder):
     # True if the folder holds .zip or .tgz files: then we read inside them.
     for name in os.listdir(folder):
-        if name.endswith(".zip") or name.endswith(".tgz") or name.endswith(".tar.gz"):
+        if name.endswith(ARCHIVE_ENDINGS):
             return True
     return False
 
 
-def read_messages(path):
-    # A list of emails for a folder; for an .mbox file, the mailbox itself (it gives one email at a time,
-    # so a large Gmail export does not have to fit in memory).
-    if os.path.isfile(path):
-        return mailbox.mbox(path, factory=parse, create=False)
-    if has_archives(path):
-        return read_archives(path)
-    messages = []
-    for name in sorted(os.listdir(path)):
+def read_eml_folder(folder):
+    # Every .eml file of a folder, one at a time, so a large mailbox does not have to fit in memory.
+    for name in sorted(os.listdir(folder)):
         if name.endswith(".eml"):
-            with open(os.path.join(path, name), "rb") as file:
-                messages.append(parse(file))
-    return messages
+            with open(os.path.join(folder, name), "rb") as file:
+                yield parse(file.read())
+
+
+def read_messages(path):
+    # All emails of an .mbox file, a folder of archives, or a folder of .eml files: always one at a time.
+    if os.path.isfile(path):
+        with open(path, "rb") as file:
+            yield from read_mbox_stream(file)
+    elif has_archives(path):
+        yield from read_archives(path)
+    else:
+        yield from read_eml_folder(path)
 
 
 def find_email_ids(folder):
@@ -115,7 +119,8 @@ def is_newsletter(header_text):
 
 def read_metadata(path):
     # The metadata file already lists sender and recipients as name + address.
-    payload = json.load(open(path))["Payload"]
+    with open(path, encoding="utf-8") as file:
+        payload = json.load(file)["Payload"]
     sender = (payload["Sender"]["Name"], payload["Sender"]["Address"])
     recipients = []
     for person in payload["ToList"] + payload["CCList"]:
@@ -126,7 +131,8 @@ def read_metadata(path):
 
 def read_eml(path):
     # No metadata file: read the headers of the email itself (we skip the body here).
-    return read_headers(BytesHeaderParser(policy=policy.default).parse(open(path, "rb")))
+    with open(path, "rb") as file:
+        return read_headers(BytesHeaderParser(policy=policy.default).parse(file))
 
 
 def read_headers(headers):

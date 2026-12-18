@@ -935,3 +935,21 @@ once; `!remove` first checks for a band list with that name, because a Soulseek 
 **Why:** Shorter code is easier to defend in the exam; the "@" case would have put a band on the do-not-list.
 **Skipped:** a data file for the free-mail list (a list in code is fine at this size); a shared email-cleaning
 helper (one line, used twice); empty emails in the merge (check.py already refuses them).
+
+## 2026-12-18 — Clean-up of all code (four reviews: reuse, simplicity, speed, depth)
+**What:**
+1. **Less memory, more speed.** `messages.py` now gives every email one at a time, also for a folder of .eml
+   files (before: the full mailbox in a list). A single .mbox file is read in one pass, not two. `bodies.py`
+   decodes the text of an email only when a kept contact still needs a text (most emails are skipped).
+2. **One rule in one place.** One `parse()` helper replaces four copies; one `ARCHIVE_ENDINGS` constant; the
+   band-name-to-file-path rule is only in `check.list_file` (commands.py used a copy).
+3. **Small fixes.** `extract.py` counts sent emails in its main loop (no second pass). `check.py` skips the
+   twice-check for a broken row, and uses a set for speed. `review_server.py` refuses an unknown path before
+   it saves. `sample.py` has the current category list (it had "other" and missed promoter and studio).
+   Files that were opened without `with` are now closed.
+**Why:** The tool must work on a band laptop with a mailbox of 100,000 emails. Copies of the same rule drift
+apart (the sample list already had).
+**Choices (not done, on purpose):** six small CSV-write blocks stay in their scripts (one script = one job,
+easier to read alone). "unknown" stays a model answer; a `!block` command was not added. extract.py and
+bodies.py each still read the export once: two passes, but each is simple to explain.
+**Open:** the review page builds the full table again on each key press; slow only with thousands of contacts.

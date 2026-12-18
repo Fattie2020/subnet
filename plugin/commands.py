@@ -19,11 +19,6 @@ import guide
 import tree
 
 
-def list_file(folder, band):
-    band = band.replace("/", "_").replace("\\", "_")  # a name must not make a path
-    return os.path.join(folder, band + ".csv")
-
-
 def pending_names():
     names = []
     if os.path.exists(check.PENDING_FOLDER):
@@ -36,8 +31,9 @@ def remove(band):
     # Delete the band's pending and approved list, then build the book again.
     found = False
     for folder in [check.PENDING_FOLDER, tree.APPROVED_FOLDER]:
-        if os.path.exists(list_file(folder, band)):
-            os.remove(list_file(folder, band))
+        path = check.list_file(folder, band)
+        if os.path.exists(path):
+            os.remove(path)
             found = True
     if not found:
         return f"There is no list from {band}. Send !pending to see the waiting lists.", False
@@ -57,11 +53,11 @@ def block(email):
 
 
 def approve(band):
-    pending = list_file(check.PENDING_FOLDER, band)
+    pending = check.list_file(check.PENDING_FOLDER, band)
     if not os.path.exists(pending):
         return f"No list from {band} is waiting. Send !pending to see the names.", False
     os.makedirs(tree.APPROVED_FOLDER, exist_ok=True)
-    os.replace(pending, list_file(tree.APPROVED_FOLDER, band))
+    os.replace(pending, check.list_file(tree.APPROVED_FOLDER, band))
     tree.main()
     return f"Approved: the list from {band} is in the book. I told {band}.", True
 
@@ -73,7 +69,7 @@ def reject(rest):
             reason = rest[len(band):].strip()
             if reason == "":
                 reason = "no reason given"
-            os.remove(list_file(check.PENDING_FOLDER, band))
+            os.remove(check.list_file(check.PENDING_FOLDER, band))
             return f"Rejected the list from {band}. I told {band}.", band, reason
     return f"No list from '{rest}' is waiting. Send !pending to see the names.", None, ""
 
@@ -97,7 +93,7 @@ def moderator_command(command, rest):
             messages.append((band, guide.REJECTED.format(reason=reason)))
         return answer, False, messages
     # A band's list first: a Soulseek name may contain "@". Else an address means one person.
-    if command == "!remove" and "@" in rest and not os.path.exists(list_file(tree.APPROVED_FOLDER, rest)):
+    if command == "!remove" and "@" in rest and not os.path.exists(check.list_file(tree.APPROVED_FOLDER, rest)):
         answer, changed = block(rest)
         return answer, changed, messages
     if command == "!remove" and rest:

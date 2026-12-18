@@ -5,27 +5,26 @@
 12: "Big Band" is one name. If we took only the first word, "!approve Big Band" would look for "Big".
 15: os: files and folders.
 17: Reuse the folders of check.py and tree.py, and the texts of guide.py, so all parts agree.
-22: Function: the path of a band's list in a folder.
-23: Remove "/" and "\" from a name, so "../x" cannot reach another folder.
-27: Function: the names of the lists that wait for a moderator, without ".csv".
-35: Function: delete a band's lists (pending and approved) and build the book again.
-42: Nothing found: the answer says how to see the right names.
-59: Function: a moderator approves a waiting list.
-64: os.replace moves the file from pending/ to approved/.
-69: Function: a moderator refuses a list. The reason comes after the band name.
-72: Find the waiting name at the start of the line; the rest of the line is the reason.
-81: Function: the moderator commands. It also returns messages for the band.
-83: A list of (name, text): who else gets a message.
-108: A moderator command without a band name.
-109: Answer with the right form of the command, not "I do not know the command".
-113: Function: read a "!" message and do the command.
-114: lower(): "!Approve" and "!approve" are the same command.
-115: The rest of the line: a band name (it can have spaces) and maybe a reason.
-118: Every band may remove its own list (no band name: always the sender's own).
-121: Only moderators get the moderator commands.
-123: Anything else: say which word was not understood.
-48: Function: put one email on the do-not-list, then build the book again.
-50: Small letters, like tree.py, so the two always agree.
-53: "a" means append: add a line at the end, keep the old lines.
-99: Comment: a band name wins over an address, because a Soulseek name may contain "@".
-100: An @ and no list with that name: it is an email, so remove one person for ever.
+22: Function: the names of the lists that wait for a moderator, without ".csv".
+30: Function: delete a band's lists (pending and approved) and build the book again.
+34: The path of the list (check.list_file), computed once.
+38: Nothing found: the answer says how to see the right names.
+44: Function: put one email on the do-not-list, then build the book again.
+46: Small letters, like tree.py, so the two always agree.
+49: "a" means append: add a line at the end, keep the old lines.
+55: Function: a moderator approves a waiting list.
+60: os.replace moves the file from pending/ to approved/.
+65: Function: a moderator refuses a list. The reason comes after the band name.
+68: Find the waiting name at the start of the line; the rest of the line is the reason.
+77: Function: the moderator commands. It also returns messages for the band.
+79: A list of (name, text): who else gets a message.
+95: Comment: a band name wins over an address, because a Soulseek name may contain "@".
+96: An @ and no list with that name: it is an email, so remove one person for ever.
+104: A moderator command without a band name.
+105: Answer with the right form of the command, not "I do not know the command".
+109: Function: read a "!" message and do the command.
+110: lower(): "!Approve" and "!approve" are the same command.
+111: The rest of the line: a band name (it can have spaces) and maybe a reason.
+114: Every band may remove its own list (no band name: always the sender's own).
+117: Only moderators get the moderator commands.
+119: Anything else: say which word was not understood.
