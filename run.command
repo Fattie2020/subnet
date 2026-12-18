@@ -16,7 +16,7 @@ if [ -f SHA256SUMS.txt ] && [ ! -f data/out/kit_checked.txt ]; then
     else
         echo "Some files are damaged or changed (see above). Please delete this folder and download"
         echo "the kit again, only from the user SUBNET. Nothing was sent anywhere."
-        read -r -p "Press Enter to close."
+        read -r -p "You can close this window."
         exit 1
     fi
 fi
@@ -35,24 +35,24 @@ echo "                      booking contacts"
 echo
 
 # Without this, the window closes at the first error and the band never sees the message.
-trap 'echo; echo "Something went wrong. Read the message above. Your files in data/out/ are kept."; echo "Fix the problem and double-click run.command again."; read -r -p "Press Enter to close."' ERR
+trap 'echo; echo "Something went wrong. Read the message above. Your files in data/out/ are kept."; echo "Fix the problem and double-click run.command again."; read -r -p "You can close this window."' ERR
 
 # The AI part (mlx) works only on a Mac with an Apple chip (M1 or newer).
 if [ "$(uname -m)" != "arm64" ]; then
     echo "This computer has no Apple chip (M1 or newer). The AI step cannot run here."
     echo "Ask someone in your group with a newer Mac, or ask the Subnet moderators for help."
-    read -r -p "Press Enter to close."
+    read -r -p "You can close this window."
     exit 1
 fi
 
 # uv runs the Python scripts. If it is missing, we offer to install it (a small free program, about 1 minute).
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv > /dev/null; then
-    echo "Subnet needs a small free helper program called uv (it runs the scripts)."
-    read -r -p "Install it now? Type y and press Enter: " answer
-    if [ "$answer" != "y" ]; then
+    # A Mac window with two buttons, so nobody has to type.
+    answer=$(osascript -e 'button returned of (display dialog "Subnet needs a small free helper called uv. It runs the scripts and takes about one minute to install." buttons {"Not now", "Install"} default button 2 with title "Subnet")' || true)
+    if [ "$answer" != "Install" ]; then
         echo "OK, nothing was installed. Double-click run.command again when you are ready."
-        read -r -p "Press Enter to close."
+        read -r -p "You can close this window."
         exit 0
     fi
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -79,7 +79,7 @@ timed uv run --no-project python scripts/bodies.py
 free_gb=$(df -g . | tail -1 | awk '{print $4}')
 if [ "$free_gb" -lt 6 ]; then
     echo "Only $free_gb GB is free on this disk. The AI model needs about 6 GB. Free some space and start again."
-    read -r -p "Press Enter to close."
+    read -r -p "You can close this window."
     exit 1
 fi
 echo "Step 4 of 5: the AI reads the emails (this can take 15 to 60 minutes; let your computer rest)"

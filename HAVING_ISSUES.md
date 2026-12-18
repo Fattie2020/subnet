@@ -19,7 +19,7 @@ Your work in `data/out/` is always kept: fix the problem and double-click `run.c
 | "run.command" does not exist | Double-click `Start Subnet.zip` first. It makes `run.command`. |
 | "cannot be opened because it is from an unidentified developer" | Click Done. Open System Settings → Privacy & Security, scroll down, click Open Anyway. Double-click `run.command` again. |
 | "permission denied" | Same as above: `bash ` + drag the file. |
-| "uv is not installed" | Double-click `run.command` again and type `y` when it offers to install uv. |
+| "uv is not installed" | Double-click `run.command` again and click Install when it offers uv. |
 | "This computer has no Apple chip" | The AI step needs an M1 Mac or newer. Ask someone in your group with a newer Mac. |
 | The window closes at once | Open Terminal, type `bash `, drag `run.command` in, press Enter. Now the message stays visible. |
 

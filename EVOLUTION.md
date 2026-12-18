@@ -985,3 +985,13 @@ that needs Terminal frightens people and loses them. Every step must be given or
 **Choices:** A zip, because Soulseek loses the "can run" mark of a file and a zip keeps it (tested with
 `ditto`). The welcome page now warns: share only `contacts.csv`, never the whole `data/out` folder.
 **Open:** test a real download through Nicotine+ on a second Mac (Gatekeeper behaviour, the uv install).
+
+## 2026-12-18 — Buttons instead of typing; plainer welcome text
+**What:** settings.py asks its questions in small Mac windows (text boxes, buttons, the file picker for
+the mail export) through `osascript`. The uv install question in run.command is a window with
+"Not now" / "Install". The welcome texts are shorter and plainer.
+**Why:** The owner of the test mailbox found typing in a text window frightening, and the first welcome
+text "too AI". People click buttons; they do not type answers into Terminal.
+**Choices:** osascript, not a Python window library: it comes with every Mac, so nothing new to install
+or explain. A quote in an old answer is removed, because it would break the Mac script.
+**Open:** the windows were checked to compile, not clicked through on a second Mac yet.

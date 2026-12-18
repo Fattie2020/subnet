@@ -1,7 +1,7 @@
 """
 settings.py — ask the band who it is and where its emails are, once.
 
-In:  the band's answers in the terminal (and band.txt, if it exists)
+In:  the band's answers in small Mac windows with buttons (and band.txt, if it exists)
 Out: band.txt — name, address, mail, member names, member addresses
 
 Why: the other scripts need the band's name, its own email address and the mail export,
@@ -12,22 +12,48 @@ Run: uv run --no-project python scripts/settings.py  (run.command does this firs
 """
 
 import os
-
+import subprocess
 import sys
 
 from band import BAND_FILE, NEEDED, read_band
 
-QUESTIONS = [("name", "Your name (band, label or venue): "),
-             ("address", "The email address of your mailbox: "),
-             ("mail", "Drag your mail export (a folder, an .mbox file, or the folder with your Takeout .zip files) into this window, then press Enter: "),
-             ("member names", "The full names of the people in your band, label or venue, with commas: "),
-             ("member addresses", "Every email address of these people that can be in the emails (work, private, old), with commas: ")]
+QUESTIONS = [("name", "Your name (band, label or venue):"),
+             ("address", "The email address of your mailbox:"),
+             ("mail", "Where is your mail export?"),
+             ("member names", "The full names of the people in your band, label or venue, with commas:"),
+             ("member addresses", "Every email address of these people (work, private, old), with commas:")]
 
 
-def clean_path(text):
-    # A dragged file arrives as '/path/My\ Mail' or '/path/My Mail ' with quotes or a space at the end.
-    text = text.strip().strip("'\"")
-    return text.replace("\\ ", " ")
+def mac_window(script):
+    # osascript is the Mac's own program for small windows. People click and type; nobody uses Terminal.
+    result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise KeyboardInterrupt  # the person clicked Cancel
+    return result.stdout.strip()
+
+
+def type_box(question, answer):
+    answer = answer.replace('"', "")  # a quote would end the text inside the Mac script
+    return mac_window(f'text returned of (display dialog "{question}" default answer "{answer}" with title "Subnet")')
+
+
+def buttons(question, names):
+    listed = ", ".join(f'"{name}"' for name in names)
+    script = f'button returned of (display dialog "{question}" buttons {{{listed}}} default button 2 with title "Subnet")'
+    return mac_window(script)
+
+
+def pick_mail(question):
+    kind = buttons(question, ["A folder (Takeout zips, Proton)", "One .mbox file"])
+    if kind == "One .mbox file":
+        return mac_window('POSIX path of (choose file with prompt "Choose your .mbox file")')
+    return mac_window('POSIX path of (choose folder with prompt "Choose the folder of your mail export")').rstrip("/")
+
+
+def answer_to(key, question, answer):
+    if key == "mail":
+        return pick_mail(question)
+    return type_box(question, answer).strip()
 
 
 def problem(key, answer):
@@ -37,17 +63,16 @@ def problem(key, answer):
     if key == "address" and ("@" not in answer or " " in answer):
         return "An email address has one @ and no spaces, for example band@example.com."
     if key == "mail" and not os.path.exists(answer):
-        return "This file or folder does not exist. Drag it from the Finder into this window."
+        return "This file or folder does not exist. Choose it again."
     return ""
 
 
 def ask():
     answers = {}
     for key, question in QUESTIONS:
-        answer = clean_path(input(question))
+        answer = answer_to(key, question, "")
         while problem(key, answer) != "":
-            print(problem(key, answer))
-            answer = clean_path(input(question))
+            answer = answer_to(key, problem(key, answer) + " " + question, answer)
         if key == "address":
             answer = answer.lower()
         answers[key] = answer
@@ -65,7 +90,7 @@ def main():
                 broken = True
         if broken:
             print("These settings are not complete (or the mail export moved). Answer the questions again.")
-        elif input("Use these settings? (y/n) ").strip().lower() == "y":
+        elif buttons(f"Last time you said you are {band.get('name')}. Use the same answers?", ["Change", "Use them"]) == "Use them":
             return
     answers = ask()
     with open(BAND_FILE, "w", encoding="utf-8") as file:

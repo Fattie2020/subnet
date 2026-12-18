@@ -3,22 +3,31 @@
 1: The opening block: what goes in, what comes out, and why.
 9: Before this script, the band's name and addresses were written in the code.
 10: Now a second band answers five questions and changes no Python.
+15: subprocess starts another program; here osascript, the Mac's program for small windows.
 18: The file name, the needed answers and the reader come from band.py, so all scripts agree.
 20: The five questions, in order. Each pair is (key in band.txt, the question).
-22: Dragging the folder into the terminal types its path: no need to know what a path is.
+22: The mail question has buttons and a file picker, so nobody needs to type a path.
 24: Every address, also old and private ones: filter.py drops all of them as "band member".
-27: Function: clean a dragged path.
-28: The Mac terminal puts quotes, a backslash before spaces, or a space at the end.
-29: Remove the spaces and quotes around the path.
-30: "My\ Mail" becomes "My Mail".
-33: Function: what is wrong with one answer, in words for the band. Empty text = good.
-37: A simple test only: one @ and no space catches most typing errors.
-39: The mail path is checked at once, so a typing error is found now, not one hour later.
-44: Function: ask the five questions and return the answers.
-48: Ask again until the answer is good, and say each time what is wrong.
-51: The band's address in small letters, so the comparison in other scripts ignores capitals.
-57: The main steps.
-58: If band.txt exists, show it and ask if it is still right; a second run then needs one key press.
-62: An old band.txt can miss an answer, or the mail export moved: then ask again instead of asking y/n.
-71: Write one "key = value" line for each answer.
-79: Ctrl+C or a closed window: one clear line instead of a long Python error.
+27: Function: run one small Mac script and return what the person chose or typed.
+29: osascript runs the script; capture_output keeps its answer as text.
+30: A code other than 0 means the person clicked Cancel...
+31: ...so we stop the same way as Ctrl+C: one clear line, no Python error.
+35: Function: a window with a question and a text box.
+36: Remove quotes from the old answer, because a quote would break the Mac script.
+37: Show the window; the old answer is already in the box, so a small mistake is easy to fix.
+40: Function: a window with a question and two buttons; returns the name of the clicked button.
+41: Put the button names in the form the Mac script wants: "A", "B".
+46: Function: ask where the mail is: first two buttons, then the Mac's own file or folder picker.
+53: Function: the mail question uses the picker, every other question the text box.
+59: Function: what is wrong with one answer, in words for the band. Empty text = good.
+63: A simple test only: one @ and no space catches most typing errors.
+65: The mail path is checked at once, so a typing error is found now, not one hour later.
+70: Function: ask the five questions and return the answers.
+74: Ask again until the answer is good, and say each time what is wrong.
+75: If the answer has a problem, ask again and show the problem above the question.
+76: The band's address in small letters, so the comparison in other scripts ignores capitals.
+82: The main steps.
+83: If band.txt exists, show it and ask if it is still right; a second run then needs one key press.
+87: An old band.txt can miss an answer, or the mail export moved: then ask again instead of showing the two buttons.
+96: Write one "key = value" line for each answer.
+104: Ctrl+C or a closed window: one clear line instead of a long Python error.
