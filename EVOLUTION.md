@@ -953,3 +953,10 @@ apart (the sample list already had).
 easier to read alone). "unknown" stays a model answer; a `!block` command was not added. extract.py and
 bodies.py each still read the export once: two passes, but each is simple to explain.
 **Open:** the review page builds the full table again on each key press; slow only with thousands of contacts.
+
+## 2026-12-18 — New time measurement after the clean-up
+**What:** A full fresh run (no saved AI answers) on the test mailbox: extract 4 s, filter 0 s, bodies 11 s,
+classify 11 min 15 s, colleagues 0 s. Total about 12 minutes (the earlier README said 29 minutes).
+**Why:** The README tells bands how long to wait. The clean-up made reading faster, so the old number was wrong.
+**Choices:** The time does not include the first model download. The AI step is almost all of the time.
+**Open:** measured on one fast computer only; a laptop with less GPU will be slower.
